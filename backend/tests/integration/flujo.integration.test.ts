@@ -25,6 +25,8 @@ describe('Flujo completo contra MySQL real', () => {
       nombre: 'Cliente de integración',
       correo: correoCliente,
       password: PASSWORD,
+      aceptaAviso: true,
+      versionAviso: 'v1.0',
     });
     expect(registro.status).toBe(201);
     expect(registro.body.rol).toBe('usuario');

@@ -7,6 +7,7 @@ import platillosRoutes from './routes/platillos.routes';
 import menuRoutes from './routes/menu.routes';
 import pedidosRoutes from './routes/pedidos.routes';
 import notificacionesRoutes from './routes/notificaciones.routes';
+import privacidadRoutes from './routes/privacidad.routes';
 import { onPedidoListo } from './services/eventosPedido';
 import * as notificacionesService from './services/notificaciones.service';
 import { errorHandler, notFoundHandler } from './middlewares/errorHandler';
@@ -31,6 +32,7 @@ export function crearApp() {
   app.use('/api/menu', menuRoutes);
   app.use('/api/pedidos', pedidosRoutes);
   app.use('/api/notificaciones', notificacionesRoutes);
+  app.use('/api/privacidad', privacidadRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

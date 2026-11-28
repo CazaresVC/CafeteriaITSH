@@ -10,6 +10,7 @@ function requerido(nombre: string): string {
 
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
+  esProduccion: process.env.NODE_ENV === 'production',
   port: Number(process.env.PORT ?? 3000),
   databaseUrl: requerido('DATABASE_URL'),
   jwtSecret: requerido('JWT_SECRET'),
@@ -22,6 +23,15 @@ export const env = {
   notificationProvider: process.env.NOTIFICATION_PROVIDER ?? 'in-app',
   notificationApiKey: process.env.NOTIFICATION_API_KEY,
   notificationApiUrl: process.env.NOTIFICATION_API_URL,
+  privacidadAvisoVersion: process.env.PRIVACIDAD_AVISO_VERSION ?? 'v1.0',
+  privacidadResponsableNombre: process.env.PRIVACIDAD_RESPONSABLE_NOMBRE ?? null,
+  privacidadResponsableCorreo: process.env.PRIVACIDAD_RESPONSABLE_CORREO ?? null,
+  retencionPedidosMeses: Number(process.env.RETENCION_PEDIDOS_MESES ?? 12),
+  retencionPagosAnios: Number(process.env.RETENCION_PAGOS_ANIOS ?? 5),
+  retencionNotificacionesMeses: Number(process.env.RETENCION_NOTIFICACIONES_MESES ?? 6),
+  retencionCuentasInactivasMeses: Number(
+    process.env.RETENCION_CUENTAS_INACTIVAS_MESES ?? 24,
+  ),
 } as const;
 
 export const esProduccion = env.nodeEnv === 'production';

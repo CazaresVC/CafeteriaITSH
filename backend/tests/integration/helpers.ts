@@ -2,6 +2,7 @@ import type { Express } from 'express';
 import type { ResultSetHeader, RowDataPacket } from 'mysql2/promise';
 import request from 'supertest';
 import { query } from '../../src/config/db';
+import { env } from '../../src/config/env';
 import { hashPassword } from '../../src/utils/password';
 
 export const PASSWORD = 'Qa12345678';
@@ -29,6 +30,16 @@ export async function crearUsuario(rol: RolPrueba): Promise<{
   const resultado = await query<ResultSetHeader>(
     'INSERT INTO usuario (nombre, correo, password_hash, rol_id) VALUES (?, ?, ?, ?)',
     [`QA ${rol}`, correo, hash, rolId],
+  );
+
+  await query<ResultSetHeader>(
+    `INSERT INTO consentimiento (usuario_id, tipo, version, aceptado_en)
+     VALUES (?, 'aviso_privacidad', ?, NOW())`,
+    [resultado.insertId, env.privacidadAvisoVersion],
+  );
+  await query<ResultSetHeader>(
+    'UPDATE usuario SET consentimiento_version = ?, consentimiento_en = NOW() WHERE id = ?',
+    [env.privacidadAvisoVersion, resultado.insertId],
   );
 
   return { id: resultado.insertId, correo, password: PASSWORD, rol };
@@ -86,7 +97,12 @@ export async function limpiarDatos(): Promise<void> {
   await query('DELETE FROM pedido_estado_historial');
   await query('DELETE FROM pedido_detalle');
   await query('DELETE FROM pedido');
-  await query('DELETE FROM menu_dia');
+  await query(
+    'DELETE FROM menu_dia WHERE platillo_id IN (SELECT id FROM platillo WHERE nombre LIKE ?)',
+    ['QA %'],
+  );
   await query("DELETE FROM platillo WHERE nombre LIKE 'QA %'");
+  await query('DELETE FROM auditoria_privacidad');
+  await query('DELETE FROM consentimiento');
   await query("DELETE FROM usuario WHERE correo LIKE 'qa-%@cafeitsh.test'");
 }

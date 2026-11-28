@@ -1,5 +1,5 @@
 import type { RowDataPacket } from 'mysql2/promise';
-import { conTransaccion, query } from '../config/db';
+import { conTransaccion } from '../config/db';
 import {
   ErrorConflicto,
   ErrorNoEncontrado,
@@ -34,43 +34,43 @@ export async function pagar(
   usuarioId: number,
   tokenPago?: string,
 ): Promise<Pedido> {
-  const filas = await query<FilaPedidoPago[]>(
-    `SELECT pe.id,
-            pe.usuario_id AS usuarioId,
-            pe.total,
-            pe.estado_id AS estadoId,
-            e.nombre AS estado
-       FROM pedido pe
-       JOIN estado_pedido e ON e.id = pe.estado_id
-      WHERE pe.id = ?
-      LIMIT 1`,
-    [pedidoId],
-  );
-  const pedido = filas[0];
-  if (!pedido) {
-    throw new ErrorNoEncontrado('Pedido no encontrado');
-  }
-  if (pedido.usuarioId !== usuarioId) {
-    throw new ErrorProhibido('El pedido pertenece a otro usuario');
-  }
-
-  if (pedido.estado === PAGADO) {
-    return obtener(pedidoId, usuarioId);
-  }
-  if (pedido.estado !== PENDIENTE) {
-    throw new ErrorConflicto('El pedido no está en un estado que permita pagarse');
-  }
-
-  const total = redondear(Number(pedido.total));
-  const resultado = await pasarela.cobrar(total, tokenPago);
-  if (!resultado.aprobado) {
-    throw new ErrorPagoRechazado(resultado.motivo);
-  }
-
-  const estadoPagadoId = await obtenerEstadoId(PAGADO);
-  await validarTransicion(pedido.estadoId, estadoPagadoId);
-
   await conTransaccion(async (conn) => {
+    const [filas] = await conn.execute<FilaPedidoPago[]>(
+      `SELECT pe.id,
+              pe.usuario_id AS usuarioId,
+              pe.total,
+              pe.estado_id AS estadoId,
+              e.nombre AS estado
+         FROM pedido pe
+         JOIN estado_pedido e ON e.id = pe.estado_id
+        WHERE pe.id = ?
+        LIMIT 1
+        FOR UPDATE`,
+      [pedidoId],
+    );
+    const pedido = filas[0];
+    if (!pedido) {
+      throw new ErrorNoEncontrado('Pedido no encontrado');
+    }
+    if (pedido.usuarioId !== usuarioId) {
+      throw new ErrorProhibido('El pedido pertenece a otro usuario');
+    }
+    if (pedido.estado === PAGADO) {
+      return;
+    }
+    if (pedido.estado !== PENDIENTE) {
+      throw new ErrorConflicto('El pedido no está en un estado que permita pagarse');
+    }
+
+    const total = redondear(Number(pedido.total));
+    const resultado = await pasarela.cobrar(total, tokenPago);
+    if (!resultado.aprobado) {
+      throw new ErrorPagoRechazado(resultado.motivo);
+    }
+
+    const estadoPagadoId = await obtenerEstadoId(PAGADO, conn);
+    await validarTransicion(pedido.estadoId, estadoPagadoId, conn);
+
     await conn.execute(
       `INSERT INTO pago (pedido_id, metodo, monto, referencia, registrado_por)
        VALUES (?, 'online', ?, ?, ?)`,

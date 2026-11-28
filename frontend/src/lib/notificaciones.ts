@@ -10,7 +10,6 @@ export interface Notificacion {
   estadoEnvio: string;
   fecha: string;
   vista: boolean;
-  detalleError: string | null;
 }
 
 export const CLAVE_NOTIFICACIONES = ['notificaciones', 'mias'] as const;

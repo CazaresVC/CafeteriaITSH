@@ -18,7 +18,6 @@ export interface Notificacion {
   estadoEnvio: string;
   fecha: string;
   vista: boolean;
-  detalleError: string | null;
 }
 
 interface FilaNotificacion extends RowDataPacket {
@@ -47,7 +46,6 @@ function mapear(fila: FilaNotificacion): Notificacion {
     estadoEnvio: fila.estadoEnvio,
     fecha: fila.fecha,
     vista: fila.vista === 1,
-    detalleError: fila.detalleError ?? null,
   };
 }
 
@@ -97,11 +95,10 @@ export async function listarMias(usuarioId: number): Promise<Notificacion[]> {
             n.canal,
             n.estado_envio AS estadoEnvio,
             n.fecha,
-            n.vista,
-            n.detalle_error AS detalleError
-       FROM notificacion n
-       JOIN pedido p ON p.id = n.pedido_id
-      WHERE p.usuario_id = ?
+             n.vista
+        FROM notificacion n
+        JOIN pedido p ON p.id = n.pedido_id
+       WHERE p.usuario_id = ?
       ORDER BY n.fecha DESC, n.id DESC`,
     [usuarioId],
   );
@@ -120,11 +117,10 @@ export async function marcarVista(
             n.canal,
             n.estado_envio AS estadoEnvio,
             n.fecha,
-            n.vista,
-            n.detalle_error AS detalleError
-       FROM notificacion n
-       JOIN pedido p ON p.id = n.pedido_id
-      WHERE n.id = ? AND p.usuario_id = ?
+             n.vista
+        FROM notificacion n
+        JOIN pedido p ON p.id = n.pedido_id
+       WHERE n.id = ? AND p.usuario_id = ?
       LIMIT 1`,
     [notificacionId, usuarioId],
   );

@@ -163,7 +163,6 @@ components:
         estadoEnvio: { type: string, enum: [pendiente, enviada, fallida] }
         fecha: { type: string, format: date-time }
         vista: { type: boolean }
-        detalleError: { type: string, nullable: true }
     Error:
       type: object
       properties:

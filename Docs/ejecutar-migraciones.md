@@ -88,7 +88,7 @@ Usa `/` en las rutas (también sirve `\\`); evita `\` simple porque el cliente l
 mysql -u cafe_admin -p -h 127.0.0.1 -P 3306 cafe_itsh -e "SHOW TABLES;"
 ```
 
-Debe mostrar 11 tablas: `estado_pedido`, `menu_dia`, `notificacion`, `pago`, `pedido`, `pedido_detalle`, `pedido_estado_historial`, `platillo`, `rol`, `transicion_estado`, `usuario`.
+Debe mostrar 15 tablas: `auditoria_privacidad`, `consentimiento`, `estado_pedido`, `menu_dia`, `migracion_aplicada`, `notificacion`, `pago`, `pedido`, `pedido_detalle`, `pedido_estado_historial`, `platillo`, `rol`, `transicion_estado`, `transicion_rol` y `usuario`.
 
 Ver el menú de ejemplo del día:
 
@@ -99,7 +99,23 @@ mysql -u cafe_admin -p -h 127.0.0.1 -P 3306 cafe_itsh -e "SELECT md.fecha, p.nom
 ## Notas
 
 - El `001` usa `CREATE TABLE` normal: si las tablas ya existen, fallará con "Table '...' already exists" (esto es esperado; no re-ejecutes `001` sobre una BD ya poblada sin antes limpiar).
-- El `002` usa `INSERT IGNORE`, por lo que es seguro de re-ejecutar: no duplica roles, estados, transiciones ni el menú del día. Nota: `platillo` no tiene clave única por nombre, así que re-ejecutar el `002` puede volver a insertar los platillos de ejemplo; si vas a re-sembrar, limpia antes la tabla `platillo`.
+- El `002` usa `INSERT IGNORE`, por lo que es seguro de re-ejecutar: no duplica roles, estados, transiciones ni el menú del día. Desde la migración `006`, `platillo.nombre` tiene la clave única `uq_platillo_nombre`.
 - Los CHECK de MySQL se aplican en 8.0.16 o superior; en versiones anteriores se aceptan pero no se validan.
 - El menú de ejemplo se inserta con la fecha actual (`CURRENT_DATE`). Para tener menú en otro día, ejecuta un `INSERT` manual en `menu_dia` con la fecha deseada.
 - Se recomienda usar siempre **`cafe_admin`** para el trabajo diario del proyecto y reservar el usuario `root` solo para tareas administrativas.
+
+## Sprint 11 — migraciones y semillas
+
+La forma recomendada de aplicar migraciones es el migrador de Node, que respeta el orden, registra `migracion_aplicada` y compara checksums:
+
+```powershell
+cd backend
+npm.cmd run migrate
+```
+
+- Los archivos de datos de desarrollo ya **no** viven en `database/migrations/`.
+- Para sembrar explícitamente datos de desarrollo: `npm.cmd run seed:dev`.
+- `seed:dev` se niega a ejecutarse con `NODE_ENV=production`.
+- Si una migración ya aplicada cambia de contenido, el migrador avisa del checksum distinto; revisar antes de continuar.
+- La migración `006_privacidad.sql` agrega consentimiento, auditoría, matriz rol↔estado y `uq_platillo_nombre`.
+- Las pruebas de integración usan `DATABASE_URL_TEST`; ver `Docs/operacion/backups.md`.

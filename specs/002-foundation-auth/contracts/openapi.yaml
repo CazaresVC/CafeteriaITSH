@@ -171,11 +171,13 @@ components:
         activo: { type: boolean }
     RegisterInput:
       type: object
-      required: [nombre, correo, password]
+      required: [nombre, correo, password, aceptaAviso, versionAviso]
       properties:
         nombre: { type: string, minLength: 1, maxLength: 100 }
         correo: { type: string, format: email, maxLength: 150 }
         password: { type: string, minLength: 8 }
+        aceptaAviso: { type: boolean, enum: [true] }
+        versionAviso: { type: string, minLength: 1, maxLength: 20 }
     LoginInput:
       type: object
       required: [correo, password]

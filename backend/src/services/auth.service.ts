@@ -1,5 +1,5 @@
 import type { RowDataPacket, ResultSetHeader } from 'mysql2/promise';
-import { query } from '../config/db';
+import { conTransaccion, query } from '../config/db';
 import { env } from '../config/env';
 import { ErrorConflicto, ErrorCredenciales, ErrorNoEncontrado } from '../utils/errors';
 import { hashPassword, verificarPassword } from '../utils/password';
@@ -124,26 +124,51 @@ export async function registrarCliente(
   nombre: string,
   correo: string,
   password: string,
+  versionAviso: string,
 ): Promise<UsuarioPublico> {
-  const existentes = await query<RowDataPacket[]>(
-    'SELECT id FROM usuario WHERE correo = ? LIMIT 1',
-    [correo],
-  );
-  if (existentes.length > 0) {
-    throw new ErrorConflicto('El correo ya está en uso');
-  }
   const hash = await hashPassword(password);
-  const rolId = await obtenerRolId('usuario');
-  const resultado = await query<ResultSetHeader>(
-    `INSERT INTO usuario (nombre, correo, password_hash, rol_id)
-     VALUES (?, ?, ?, ?)`,
-    [nombre, correo, hash, rolId],
-  );
-  return {
-    id: resultado.insertId,
-    nombre,
-    correo,
-    rol: 'usuario',
-    activo: true,
-  };
+
+  return conTransaccion(async (conn) => {
+    const [existentes] = await conn.execute<RowDataPacket[]>(
+      'SELECT id FROM usuario WHERE correo = ? LIMIT 1',
+      [correo],
+    );
+    if (existentes.length > 0) {
+      throw new ErrorConflicto('El correo ya está en uso');
+    }
+
+    const [roles] = await conn.execute<RowDataPacket[]>(
+      'SELECT id FROM rol WHERE nombre = ? LIMIT 1',
+      ['usuario'],
+    );
+    const rolId = roles[0]?.id;
+    if (typeof rolId !== 'number') {
+      throw new ErrorConflicto('El rol cliente no está configurado');
+    }
+
+    const [resultado] = await conn.execute<ResultSetHeader>(
+      `INSERT INTO usuario (nombre, correo, password_hash, rol_id)
+       VALUES (?, ?, ?, ?)`,
+      [nombre, correo, hash, rolId],
+    );
+
+    await conn.execute<ResultSetHeader>(
+      `INSERT INTO consentimiento (usuario_id, tipo, version, aceptado_en)
+       VALUES (?, 'aviso_privacidad', ?, NOW())`,
+      [resultado.insertId, versionAviso],
+    );
+    await conn.execute<ResultSetHeader>(
+      `UPDATE usuario SET consentimiento_version = ?, consentimiento_en = NOW()
+        WHERE id = ?`,
+      [versionAviso, resultado.insertId],
+    );
+
+    return {
+      id: resultado.insertId,
+      nombre,
+      correo,
+      rol: 'usuario',
+      activo: true,
+    };
+  });
 }

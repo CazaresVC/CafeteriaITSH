@@ -6,13 +6,16 @@ vi.mock('../src/config/db', () => ({
   query: vi.fn(),
   pool: {},
   cerrarPool: vi.fn(),
+  conTransaccion: vi.fn(),
 }));
 
 import app from '../src/app';
-import { query } from '../src/config/db';
+import { conTransaccion, query } from '../src/config/db';
 import { firmarToken } from '../src/utils/jwt';
 
 const queryMock = query as unknown as Mock;
+const conTransaccionMock = conTransaccion as unknown as Mock;
+let connExecute: Mock;
 
 const USUARIO_ACTIVO = {
   id: 1,
@@ -27,6 +30,13 @@ const COOKIE = (token: string) => [`token=${token}`];
 
 beforeEach(() => {
   queryMock.mockReset();
+  conTransaccionMock.mockReset();
+  connExecute = vi.fn(async (sql: string, parametros: unknown[]) => [
+    await queryMock(sql, parametros),
+  ]);
+  conTransaccionMock.mockImplementation(async (fn: (conn: unknown) => Promise<unknown>) =>
+    fn({ execute: connExecute }),
+  );
 });
 
 describe('US1 — inicio de sesión', () => {
@@ -126,25 +136,40 @@ describe('US1 — inicio de sesión', () => {
 });
 
 describe('US2 — registro de cliente', () => {
-  it('registra un cliente con rol usuario', async () => {
+  const consentimiento = { aceptaAviso: true, versionAviso: 'v1.0' };
+
+  it('registra un cliente con rol usuario y consentimiento', async () => {
     queryMock
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([{ id: 4 }])
-      .mockResolvedValueOnce({ insertId: 10, affectedRows: 1 });
+      .mockResolvedValueOnce({ insertId: 10, affectedRows: 1 })
+      .mockResolvedValueOnce({ affectedRows: 1 })
+      .mockResolvedValueOnce({ affectedRows: 1 });
 
     const res = await request(app)
       .post('/api/auth/register')
-      .send({ nombre: 'Alumno', correo: 'alumno@cafeitsh.local', password: 'Password1' });
+      .send({
+        nombre: 'Alumno',
+        correo: 'alumno@cafeitsh.local',
+        password: 'Password1',
+        ...consentimiento,
+      });
 
     expect(res.status).toBe(201);
     expect(res.body).toMatchObject({ id: 10, rol: 'usuario', correo: 'alumno@cafeitsh.local' });
+    const insertoConsentimiento = queryMock.mock.calls.find(([sql]) =>
+      String(sql).includes('INSERT INTO consentimiento'),
+    );
+    expect(insertoConsentimiento).toBeTruthy();
   });
 
   it('ignora el rol enviado y fuerza usuario', async () => {
     queryMock
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([{ id: 4 }])
-      .mockResolvedValueOnce({ insertId: 11, affectedRows: 1 });
+      .mockResolvedValueOnce({ insertId: 11, affectedRows: 1 })
+      .mockResolvedValueOnce({ affectedRows: 1 })
+      .mockResolvedValueOnce({ affectedRows: 1 });
 
     const res = await request(app)
       .post('/api/auth/register')
@@ -153,6 +178,7 @@ describe('US2 — registro de cliente', () => {
         correo: 'alumno2@cafeitsh.local',
         password: 'Password1',
         rol: 'administrador',
+        ...consentimiento,
       });
 
     expect(res.status).toBe(201);
@@ -164,16 +190,50 @@ describe('US2 — registro de cliente', () => {
 
     const res = await request(app)
       .post('/api/auth/register')
-      .send({ nombre: 'Alumno', correo: 'admin@cafeitsh.local', password: 'Password1' });
+      .send({
+        nombre: 'Alumno',
+        correo: 'admin@cafeitsh.local',
+        password: 'Password1',
+        ...consentimiento,
+      });
 
     expect(res.status).toBe(409);
     expect(res.body.error.codigo).toBe('CONFLICTO');
   });
 
+  it('rechaza registro sin aceptar el Aviso con 400', async () => {
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({
+        nombre: 'Alumno',
+        correo: 'sinaviso@cafeitsh.local',
+        password: 'Password1',
+        versionAviso: 'v1.0',
+      });
+
+    expect(res.status).toBe(400);
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('rechaza una versión de Aviso distinta con 400', async () => {
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({
+        nombre: 'Alumno',
+        correo: 'version@cafeitsh.local',
+        password: 'Password1',
+        aceptaAviso: true,
+        versionAviso: 'v0.9',
+      });
+
+    expect(res.status).toBe(400);
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
   it('rechaza datos inválidos con 400', async () => {
     const res = await request(app)
       .post('/api/auth/register')
-      .send({ nombre: '', correo: 'mal', password: '123' });
+      .send({ nombre: '', correo: 'mal', password: '123', ...consentimiento });
 
     expect(res.status).toBe(400);
     expect(queryMock).not.toHaveBeenCalled();

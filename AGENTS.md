@@ -4,7 +4,8 @@ Sistema de pedidos anticipados, dividido en `backend/` (API) y `frontend/` (SPA)
 Desarrollado por sprints con specification-driven development: cada sprint vive en `specs/00X-*/`
 (`tasks.md` con casillas, `contracts/openapi.yaml`, `quickstart.md`). Después de implementar una
 tarea: marcar su casilla `[x]`, mantener el contrato reconciliado (respuestas **camelCase** reales)
-y ejecutar todas las verificaciones. Construir en `docs/sprints.md`.
+y ejecutar todas las verificaciones. Construir en `docs/sprints.md`. El stack tecnológico y el
+uso de IA generativa del proyecto se documentan en `Docs/stack-y-uso-ia.md`.
 
 ## Env (Windows + PowerShell)
 

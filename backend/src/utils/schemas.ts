@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { env } from '../config/env';
 
 export const correoSchema = z
   .string()
@@ -22,6 +23,17 @@ export const registroSchema = z.object({
   nombre: nombreSchema,
   correo: correoSchema,
   password: passwordSchema,
+  aceptaAviso: z.boolean().refine((valor) => valor === true, {
+    message: 'Debes aceptar el Aviso de Privacidad',
+  }),
+  versionAviso: z.string().trim().min(1).refine((valor) => valor === env.privacidadAvisoVersion, {
+    message: 'La versión del Aviso de Privacidad no es la vigente',
+  }),
+});
+
+export const consentimientoSchema = z.object({
+  version: z.string().trim().min(1).max(20),
+  acepta: z.boolean(),
 });
 
 export const loginSchema = z.object({
@@ -53,6 +65,7 @@ export const idParamSchema = z.object({
 });
 
 export type RegistroInput = z.infer<typeof registroSchema>;
+export type ConsentimientoInput = z.infer<typeof consentimientoSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CrearOperativoInput = z.infer<typeof crearOperativoSchema>;
 export type ActualizarOperativoInput = z.infer<typeof actualizarOperativoSchema>;

@@ -1,0 +1,150 @@
+openapi: 3.0.3
+info:
+  title: Cafetería ITSH — Privacidad (Sprint 11)
+  version: 1.0.0
+  description: >-
+    Contratos de consentimiento del Aviso de Privacidad, exportación y anonimización.
+    Todas las respuestas usan nombres camelCase y errores con el sobre uniforme.
+servers:
+  - url: /api
+paths:
+  /privacidad/exportar:
+    get:
+      summary: Exportar los datos personales del titular autenticado
+      tags: [Privacidad]
+      responses:
+        '200':
+          description: Datos exportados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportePrivacidad'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /privacidad/mios:
+    delete:
+      summary: Anonimizar la cuenta del titular autenticado
+      tags: [Privacidad]
+      responses:
+        '200':
+          description: Cuenta anonimizada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Anonimizacion'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /privacidad/consentimiento:
+    patch:
+      summary: Registrar o revocar el consentimiento del Aviso de Privacidad
+      tags: [Privacidad]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsentimientoInput'
+      responses:
+        '200':
+          description: Consentimiento actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Consentimiento'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+components:
+  responses:
+    Unauthorized:
+      description: Sin sesión válida
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    BadRequest:
+      description: Datos inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    UsuarioDatos:
+      type: object
+      properties:
+        id: { type: integer }
+        nombre: { type: string }
+        correo: { type: string, format: email }
+        rol: { type: string }
+        activo: { type: boolean }
+        creadoEn: { type: string, format: date-time }
+        eliminadoEn: { type: string, format: date-time, nullable: true }
+    Consentimiento:
+      type: object
+      properties:
+        tipo: { type: string, enum: [aviso_privacidad] }
+        version: { type: string }
+        aceptadoEn: { type: string, format: date-time, nullable: true }
+        revocadoEn: { type: string, format: date-time, nullable: true }
+    ConsentimientoInput:
+      type: object
+      required: [version, acepta]
+      properties:
+        version: { type: string, minLength: 1, maxLength: 20 }
+        acepta: { type: boolean }
+    PedidoResumen:
+      type: object
+      properties:
+        id: { type: integer }
+        numero: { type: string }
+        estado: { type: string }
+        total: { type: number }
+        creadoEn: { type: string, format: date-time }
+    PagoResumen:
+      type: object
+      properties:
+        id: { type: integer }
+        pedidoNumero: { type: string }
+        metodo: { type: string }
+        monto: { type: number }
+        fecha: { type: string, format: date-time }
+    NotificacionResumen:
+      type: object
+      properties:
+        id: { type: integer }
+        pedidoNumero: { type: string }
+        tipo: { type: string }
+        estadoEnvio: { type: string }
+        fecha: { type: string, format: date-time }
+    ExportePrivacidad:
+      type: object
+      properties:
+        usuario: { $ref: '#/components/schemas/UsuarioDatos' }
+        consentimientos:
+          type: array
+          items: { $ref: '#/components/schemas/Consentimiento' }
+        pedidos:
+          type: array
+          items: { $ref: '#/components/schemas/PedidoResumen' }
+        pagos:
+          type: array
+          items: { $ref: '#/components/schemas/PagoResumen' }
+        notificaciones:
+          type: array
+          items: { $ref: '#/components/schemas/NotificacionResumen' }
+        exportadoEn: { type: string, format: date-time }
+    Anonimizacion:
+      type: object
+      properties:
+        anonimizado: { type: boolean }
+        eliminadoEn: { type: string, format: date-time }
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          required: [codigo, mensaje]
+          properties:
+            codigo: { type: string }
+            mensaje: { type: string }

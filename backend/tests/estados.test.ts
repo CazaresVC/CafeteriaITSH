@@ -106,6 +106,6 @@ describe('Regresión — pago en línea', () => {
 
     expect(res.status).toBe(422);
     expect(res.body.error.codigo).toBe('PAGO_RECHAZADO');
-    expect(conTransaccionMock).not.toHaveBeenCalled();
+    expect(conTransaccionMock).toHaveBeenCalledTimes(1);
   });
 });

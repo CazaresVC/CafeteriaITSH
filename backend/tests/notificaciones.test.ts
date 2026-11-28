@@ -154,6 +154,7 @@ describe('US2 — consultar y ver avisos propios', () => {
 
     expect(res.status).toBe(200);
     expect(res.body[0]).toMatchObject({ id: 5, pedidoId: 7, tipo: 'pedido_listo', vista: false });
+    expect(res.body[0]).not.toHaveProperty('detalleError');
   });
 
   it('marca como vista una notificación propia (200)', async () => {

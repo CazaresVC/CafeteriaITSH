@@ -53,8 +53,8 @@ export const registro: RequestHandler = async (
   next: NextFunction,
 ) => {
   try {
-    const { nombre, correo, password } = req.body as RegistroInput;
-    const usuario = await registrarCliente(nombre, correo, password);
+    const { nombre, correo, password, versionAviso } = req.body as RegistroInput;
+    const usuario = await registrarCliente(nombre, correo, password, versionAviso);
     res.status(201).json(usuario);
   } catch (error) {
     next(error);

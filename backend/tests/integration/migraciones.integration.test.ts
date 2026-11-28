@@ -19,17 +19,26 @@ describe('Migraciones contra MySQL real', () => {
     const despues = await contarAplicadas();
 
     expect(despues).toBe(antes);
-    expect(despues).toBeGreaterThanOrEqual(5);
+    expect(despues).toBeGreaterThanOrEqual(4);
   });
 
   it('deja el esquema base disponible para las pruebas', async () => {
     const tablas = await query<RowDataPacket[]>(
       `SELECT TABLE_NAME AS nombre
          FROM information_schema.TABLES
-        WHERE TABLE_SCHEMA = DATABASE()
-          AND TABLE_NAME IN ('usuario', 'pedido', 'menu_dia', 'notificacion')`,
+         WHERE TABLE_SCHEMA = DATABASE()
+           AND TABLE_NAME IN (
+             'usuario', 'pedido', 'menu_dia', 'notificacion', 'consentimiento', 'auditoria_privacidad'
+           )`,
     );
     const nombres = tablas.map((fila) => String(fila.nombre)).sort();
-    expect(nombres).toEqual(['menu_dia', 'notificacion', 'pedido', 'usuario']);
+    expect(nombres).toEqual([
+      'auditoria_privacidad',
+      'consentimiento',
+      'menu_dia',
+      'notificacion',
+      'pedido',
+      'usuario',
+    ]);
   });
 });

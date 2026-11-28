@@ -105,7 +105,7 @@ describe('US2 — pagar el pedido en línea', () => {
 
     expect(res.status).toBe(422);
     expect(res.body.error.codigo).toBe('PAGO_RECHAZADO');
-    expect(conTransaccionMock).not.toHaveBeenCalled();
+    expect(conTransaccionMock).toHaveBeenCalledTimes(1);
   });
 
   it('es idempotente: reintentar un pedido ya Pagado no duplica el pago', async () => {
@@ -123,7 +123,7 @@ describe('US2 — pagar el pedido en línea', () => {
 
     expect(res.status).toBe(200);
     expect(res.body.estado).toBe('Pagado');
-    expect(conTransaccionMock).not.toHaveBeenCalled();
+    expect(conTransaccionMock).toHaveBeenCalledTimes(1);
   });
 
   it('prohíbe pagar un pedido ajeno (403)', async () => {

@@ -24,11 +24,15 @@ interface FilaEstado extends RowDataPacket {
   id: number;
 }
 
-export async function obtenerEstadoId(nombre: string): Promise<number> {
-  const filas = await query<FilaEstado[]>(
-    'SELECT id FROM estado_pedido WHERE nombre = ? LIMIT 1',
-    [nombre],
-  );
+export async function obtenerEstadoId(
+  nombre: string,
+  conn?: PoolConnection,
+): Promise<number> {
+  const sql = 'SELECT id FROM estado_pedido WHERE nombre = ? LIMIT 1';
+  const parametros = [nombre];
+  const filas = conn
+    ? ((await conn.execute<FilaEstado[]>(sql, parametros))[0] ?? [])
+    : await query<FilaEstado[]>(sql, parametros);
   const fila = filas[0];
   if (!fila) {
     throw new ErrorDeDominio(

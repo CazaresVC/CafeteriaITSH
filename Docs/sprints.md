@@ -8,6 +8,9 @@ Cada sprint es una feature independiente de speckit con su propio directorio
 `specs/00N-*/`. La spec maestra (001) define el producto completo; cada spec de
 sprint es un subconjunto trazable de ella (historias, FRs y criterios).
 
+El stack tecnológico y el uso de IA generativa que estructuran el proyecto se
+documentan en `Docs/stack-y-uso-ia.md`; este roadmap asume ese contexto.
+
 ## Ciclo speckit por sprint
 
 1. Arrancar la feature del sprint: trabajar sobre `specs/00N-*/spec.md`.
@@ -28,6 +31,7 @@ sprint es un subconjunto trazable de ella (historias, FRs y criterios).
 | 4 | 7–8 (2026-11-24 → 12-07) | `specs/005-counter-kitchen/` | US3 + US4 | Cajero captura mostrador; cocina procesa en pantalla |
 | 5 | 9–10 (2026-12-08 → 12-21) | `specs/006-order-tracking-notifications/` | US5 + pulido | Notificación de pedido listo + demo completa |
 | 6 | Transversal | `specs/010-quality-assurance/` | Verificación de 001 | CI, integración MySQL y trazabilidad |
+| 11 | Transversal | `specs/011-base-datos-privacidad/` | Cumplimiento y datos | Consentimiento, exportación, anonimización y retención revisada |
 
 > Las fechas son estimadas; se ajustan al calendario real del plantel. Los refinamientos
 > posteriores al MVP viven en `specs/007-ui-redesign/`, `specs/008-republicar-menu/` y
@@ -210,6 +214,39 @@ sin añadir dependencias npm (§22).
 - Los 40 FR y 9 SC de la spec 001 están mapeados en `traceability.md`.
 - El checklist de accesibilidad y el humo de rendimiento tienen evidencia registrada.
 - `package.json` y `package-lock.json` no incorporan dependencias nuevas.
+
+---
+
+## Sprint 11 — Base de datos y privacidad (transversal)
+
+**Feature**: `specs/011-base-datos-privacidad/`
+
+**Objetivo**: desacoplar las pruebas de la base de desarrollo, dejar evidencia de respaldo,
+registrar el consentimiento del Aviso de Privacidad y ofrecer exportación, anonimización y
+retención con revisión humana. No se incluyen promociones ni hosting (spec 012).
+
+**Entra**:
+- `cafe_itsh_test` con usuario dedicado y `DATABASE_URL_TEST`; integración contra MySQL real.
+- Respaldo verificado `backup-antes-privacidad.sql` (12 tablas con datos, 26,593 bytes).
+- Migración `006_privacidad.sql`: consentimiento, auditoría, matriz rol↔estado, `uq_platillo_nombre`
+  y checksum de migraciones. Seeds de desarrollo movidos fuera de `database/migrations/`.
+- Registro con `aceptaAviso: true` y `versionAviso`; checkbox obligatorio en `Registro.tsx`.
+- API `/api/privacidad/exportar`, `/api/privacidad/mios` y `/api/privacidad/consentimiento`.
+- Anonimización en transacción, `detalleError` fuera de las respuestas al cliente y ventana
+  de pedidos fail-closed.
+- Script `retencion.ts` con `--dry-run`, `--confirm` y `--revisor`; sin borrado físico automático.
+- Limpieza autorizada de correos de prueba y del pedido `ITS-DEMO-0001` en `cafe_itsh`.
+
+**No entra**:
+- Datos del responsable del tratamiento (PENDIENTES; no se inventan).
+- Envíos promocionales o autorizaciones opcionales.
+- hosting, dominio, TLS ni borrado físico masivo.
+
+**Criterios de aceptación**:
+- Backend: 124/124 pruebas unitarias y 5/5 de integración en verde.
+- Frontend: 35/35 pruebas, `lint`, `typecheck` y `build` en verde.
+- Migración aplicada en `cafe_itsh` y `cafe_itsh_test`; verificación final sin huérfanos ni duplicados.
+- Ninguna dependencia npm nueva y ningún cambio en producción.
 
 ---
 

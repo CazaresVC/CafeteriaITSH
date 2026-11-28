@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, mensajeDeError } from '../lib/api';
+import { VERSION_AVISO } from '../lib/privacidad';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
@@ -13,6 +14,9 @@ const esquema = z.object({
   nombre: z.string().trim().min(1, 'El nombre es obligatorio').max(100),
   correo: z.string().trim().email('Correo inválido'),
   password: z.string().min(8, 'La contraseña debe tener al menos 8 caracteres'),
+  aceptaAviso: z.boolean().refine((valor) => valor === true, {
+    message: 'Debes aceptar el Aviso de Privacidad',
+  }),
 });
 
 type Formulario = z.infer<typeof esquema>;
@@ -30,7 +34,7 @@ export function Registro() {
   const enviar = handleSubmit(async (datos) => {
     setError(null);
     try {
-      await api.post('/auth/register', datos);
+      await api.post('/auth/register', { ...datos, versionAviso: VERSION_AVISO });
       navegar('/login', { replace: true });
     } catch (e) {
       setError(mensajeDeError(e));
@@ -94,6 +98,24 @@ export function Registro() {
               {errors.password && (
                 <p id="password-error" className="text-sm text-error" role="alert">
                   {errors.password.message}
+                </p>
+              )}
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="aceptaAviso" className="flex items-start gap-2 text-sm text-on-surface">
+                <Input
+                  id="aceptaAviso"
+                  type="checkbox"
+                  className="mt-0.5 h-4 w-4 min-h-4"
+                  aria-invalid={errors.aceptaAviso ? true : undefined}
+                  aria-describedby={errors.aceptaAviso ? 'aviso-error' : undefined}
+                  {...register('aceptaAviso')}
+                />
+                <span>Acepto el Aviso de Privacidad del sistema.</span>
+              </label>
+              {errors.aceptaAviso && (
+                <p id="aviso-error" className="text-sm text-error" role="alert">
+                  {errors.aceptaAviso.message}
                 </p>
               )}
             </div>
