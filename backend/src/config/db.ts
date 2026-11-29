@@ -10,8 +10,13 @@ export type Parametro = string | number | boolean | null | Date | Buffer;
 export const pool = mysql.createPool({
   uri: env.databaseUrl,
   waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
+  connectionLimit: env.dbConnectionLimit,
+  maxIdle: env.dbMaxIdle,
+  queueLimit: env.dbQueueLimit,
+  connectTimeout: env.dbConnectTimeoutMs,
+  idleTimeout: env.dbIdleTimeoutMs,
+  enableKeepAlive: env.dbEnableKeepAlive,
+  keepAliveInitialDelay: env.dbKeepAliveInitialDelayMs,
   dateStrings: true,
   charset: 'utf8mb4',
 });

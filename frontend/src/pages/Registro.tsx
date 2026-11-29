@@ -111,7 +111,17 @@ export function Registro() {
                   aria-describedby={errors.aceptaAviso ? 'aviso-error' : undefined}
                   {...register('aceptaAviso')}
                 />
-                <span>Acepto el Aviso de Privacidad del sistema.</span>
+                <span>
+                  Acepto el{' '}
+                  <Link
+                    className="font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    to="/aviso-de-privacidad"
+                    onClick={(evento) => evento.stopPropagation()}
+                  >
+                    Aviso de Privacidad
+                  </Link>{' '}
+                  del sistema.
+                </span>
               </label>
               {errors.aceptaAviso && (
                 <p id="aviso-error" className="text-sm text-error" role="alert">

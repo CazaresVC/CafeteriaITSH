@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { Login } from './pages/Login';
 import { Registro } from './pages/Registro';
+import { AvisoPrivacidad } from './pages/AvisoPrivacidad';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { Inicio } from './components/Inicio';
 import { AdminLayout } from './pages/admin/AdminLayout';
@@ -23,6 +24,7 @@ import { PedidoDetalle } from './pages/clientes/PedidoDetalle';
 export const router = createBrowserRouter([
   { path: '/login', element: <Login /> },
   { path: '/registro', element: <Registro /> },
+  { path: '/aviso-de-privacidad', element: <AvisoPrivacidad /> },
   {
     path: '/admin',
     element: (

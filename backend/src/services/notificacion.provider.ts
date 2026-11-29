@@ -43,6 +43,7 @@ const proveedorExterno: ProveedorNotificacion = {
           authorization: `Bearer ${env.notificationApiKey ?? ''}`,
         },
         body: JSON.stringify({ ...mensaje, canal: 'correo' }),
+        signal: AbortSignal.timeout(env.notificationTimeoutMs),
       });
       if (!respuesta.ok) {
         return { exito: false, detalleError: `El proveedor respondió ${respuesta.status}` };

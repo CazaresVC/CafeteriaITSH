@@ -13,9 +13,31 @@ const DIRECTORIO_MIGRACIONES = path.resolve(
   'migrations',
 );
 
+interface ConfiguracionMigracion {
+  esProduccion: boolean;
+  databaseUrl: string;
+  databaseUrlMigracion: string | null;
+}
+
+export function resolverUrlMigracion(config: ConfiguracionMigracion): string {
+  if (!config.esProduccion) {
+    return config.databaseUrlMigracion ?? config.databaseUrl;
+  }
+
+  if (!config.databaseUrlMigracion) {
+    throw new Error('Falta la variable de entorno obligatoria: DATABASE_URL_MIGRACION');
+  }
+
+  if (config.databaseUrlMigracion === config.databaseUrl) {
+    throw new Error('DATABASE_URL_MIGRACION debe usar un usuario distinto de DATABASE_URL');
+  }
+
+  return config.databaseUrlMigracion;
+}
+
 export async function aplicarMigraciones(): Promise<void> {
   const conexion = await mysql.createConnection({
-    uri: env.databaseUrl,
+    uri: resolverUrlMigracion(env),
     multipleStatements: true,
     charset: 'utf8mb4',
   });

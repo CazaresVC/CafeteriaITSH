@@ -1,9 +1,14 @@
 import 'dotenv/config';
 import { afterAll, beforeAll } from 'vitest';
+import { validarEntornoIntegracion } from '../seguridad-db';
+
+const urlIntegracion = validarEntornoIntegracion({
+  nodeEnv: process.env.NODE_ENV,
+  databaseUrlTest: process.env.DATABASE_URL_TEST,
+});
 
 process.env.NODE_ENV = 'test';
-process.env.DATABASE_URL =
-  process.env.DATABASE_URL_TEST ?? 'mysql://root:root@127.0.0.1:3306/cafe_itsh_test';
+process.env.DATABASE_URL = urlIntegracion;
 process.env.JWT_SECRET = process.env.JWT_SECRET ?? 'secreto-solo-para-integracion';
 process.env.JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN ?? '1h';
 process.env.CORS_ORIGIN = process.env.CORS_ORIGIN ?? 'http://localhost:5173';
