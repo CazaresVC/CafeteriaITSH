@@ -51,13 +51,13 @@ export function EmptyState({ titulo, descripcion, children, className }: Props) 
   return (
     <div
       className={cn(
-        'flex flex-col items-center gap-3 rounded-xl border border-dashed border-outline-variant bg-surface-container-low/60 px-6 py-10 text-center',
+        'flex flex-col items-center gap-3 rounded-xl border border-dashed border-outline-variant bg-white px-6 py-10 text-center',
         className,
       )}
     >
       <Ilustracion />
       <div className="space-y-1">
-        <p className="font-heading text-base font-bold text-on-surface">{titulo}</p>
+        <p className="font-heading text-lg font-bold text-on-surface">{titulo}</p>
         {descripcion && (
           <p className="mx-auto max-w-sm text-sm text-on-surface-variant">{descripcion}</p>
         )}

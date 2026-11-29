@@ -91,7 +91,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/35 p-4 backdrop-blur-sm"
       onClick={(evento) => {
         if (evento.target === evento.currentTarget) {
           onCancelar();
@@ -105,7 +105,7 @@ export function ConfirmDialog({
         aria-labelledby={tituloId}
         aria-describedby={mensajeId}
         tabIndex={-1}
-        className="w-full max-w-sm rounded-xl border border-outline-variant/70 bg-surface-container-lowest p-6 shadow-xl focus:outline-none"
+        className="w-full max-w-sm rounded-xl border border-outline-variant bg-white p-6 shadow-xl focus:outline-none"
       >
         <h2 id={tituloId} className="font-heading text-lg font-bold text-on-surface">
           {titulo}

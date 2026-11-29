@@ -250,6 +250,25 @@ retención con revisión humana. No se incluyen promociones ni hosting (spec 012
 
 ---
 
+### Refinamiento visual — Rediseño sin cambios de lógica (2026-11-28)
+
+**Guía vigente**: `Docs/Diseno_Vistas_CafeteriaITSH_visual_sin_cambios_logica.md` |
+**Documento histórico**: `Docs/Diseno_Vistas_CafeteriaITSH_historico.md` (propuestas originales; no normativo). |
+**Sistema visual**: `Docs/DESIGN.md` y `frontend/src/index.css` actualizados.
+
+**Entra**: paleta verde institucional `#1E4632`, verde claro `#DCECE1` y fondo `#F7F9F7`;
+favicon y tokens tipográficos; chips suaves de estado; superficies planas, tarjetas
+`rounded-xl` y botones/campos `rounded-md`; espaciado `p-4 sm:p-6`; grids responsive por rol;
+jerarquía visual de folios, importes, tiempos y totales con `tabular-nums`.
+
+**No entra**: backend, base de datos, migraciones, seeds, contratos API, rutas, guards,
+permisos, validaciones, textos legales, dependencias npm, integración con MySQL ni deploy.
+
+**Criterios**: `lint`, `typecheck`, `test` y `build` en verde en frontend (38/38 pruebas) y
+backend (141/141 pruebas); `git diff --check` sin errores; mismo comportamiento funcional.
+
+---
+
 ## Reglas de trazabilidad
 
 - Cada spec de sprint referencia las user stories y FRs de la spec maestra 001;

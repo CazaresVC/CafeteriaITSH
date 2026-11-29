@@ -42,16 +42,18 @@ export function Registro() {
   });
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
-      <Card className="w-full max-w-md overflow-hidden">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4 sm:p-6">
+      <Card className="w-full max-w-md overflow-hidden rounded-xl border-outline-variant bg-surface-container-lowest shadow-sm">
         <div className="h-1.5 w-full bg-primary" />
-        <CardHeader className="bg-surface-container-low">
-          <CardTitle className="text-xl">Crear cuenta de cliente</CardTitle>
-          <p className="mt-1 text-sm text-on-surface-variant">Para alumnos y docentes</p>
+        <CardHeader className="space-y-2 px-4 pb-4 pt-6 sm:px-6 sm:pt-8">
+          <CardTitle className="text-2xl font-bold tracking-tight text-on-surface sm:text-[1.75rem]">
+            Crear cuenta de cliente
+          </CardTitle>
+          <p className="text-sm leading-6 text-on-surface-variant">Para alumnos y docentes</p>
         </CardHeader>
-        <CardContent>
-          <form className="space-y-4" onSubmit={enviar} noValidate>
-            <div className="space-y-1">
+        <CardContent className="px-4 pb-6 sm:px-6 sm:pb-8">
+          <form className="space-y-5" onSubmit={enviar} noValidate>
+            <div className="space-y-2">
               <Label htmlFor="nombre">Nombre</Label>
               <Input
                 id="nombre"
@@ -66,7 +68,7 @@ export function Registro() {
                 </p>
               )}
             </div>
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label htmlFor="correo">Correo electrónico</Label>
               <Input
                 id="correo"
@@ -82,7 +84,7 @@ export function Registro() {
                 </p>
               )}
             </div>
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label htmlFor="password">Contraseña</Label>
               <Input
                 id="password"
@@ -101,12 +103,15 @@ export function Registro() {
                 </p>
               )}
             </div>
-            <div className="space-y-1">
-              <label htmlFor="aceptaAviso" className="flex items-start gap-2 text-sm text-on-surface">
+            <div className="space-y-2">
+              <label
+                htmlFor="aceptaAviso"
+                className="flex items-start gap-3 rounded-md border border-outline-variant bg-surface-container-low px-3 py-3 text-sm leading-6 text-on-surface"
+              >
                 <Input
                   id="aceptaAviso"
                   type="checkbox"
-                  className="mt-0.5 h-4 w-4 min-h-4"
+                  className="mt-1 h-4 w-4 min-h-4"
                   aria-invalid={errors.aceptaAviso ? true : undefined}
                   aria-describedby={errors.aceptaAviso ? 'aviso-error' : undefined}
                   {...register('aceptaAviso')}
@@ -131,7 +136,7 @@ export function Registro() {
             </div>
             {error && (
               <p
-                className="rounded-md bg-error-container px-3 py-2 text-sm text-on-error-container"
+                className="rounded-md border border-error/20 bg-error-container px-3 py-2.5 text-sm text-on-error-container"
                 role="alert"
               >
                 {error}
@@ -141,7 +146,7 @@ export function Registro() {
               {isSubmitting ? 'Creando…' : 'Registrarme'}
             </Button>
           </form>
-          <p className="mt-4 text-center text-sm text-on-surface-variant">
+          <p className="mt-6 text-center text-sm text-on-surface-variant">
             ¿Ya tienes cuenta?{' '}
             <Link
               className="rounded-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"

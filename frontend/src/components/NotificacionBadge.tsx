@@ -78,7 +78,7 @@ export function NotificacionBadge() {
           role="dialog"
           aria-label="Notificaciones"
           tabIndex={-1}
-          className="absolute right-0 z-30 mt-2 w-72 rounded-xl border border-outline-variant/70 bg-surface-container-lowest p-3 shadow-lg focus:outline-none"
+          className="absolute right-0 z-30 mt-2 w-72 rounded-xl border border-outline-variant bg-white p-3 shadow-lg focus:outline-none"
         >
           {notificaciones.length === 0 && (
             <p className="text-sm text-on-surface-variant">No tienes avisos por ahora.</p>
@@ -89,10 +89,10 @@ export function NotificacionBadge() {
                 <button
                   type="button"
                   onClick={() => !notificacion.vista && marcarVista.mutate(notificacion.id)}
-                  className={`min-h-11 w-full rounded-lg border p-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
+                  className={`min-h-11 w-full rounded-md border p-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                     notificacion.vista
-                      ? 'border-outline-variant/60 bg-surface-container-lowest text-on-surface-variant'
-                      : 'border-status-ready/30 bg-primary-container/40 text-on-surface hover:bg-primary-container/60'
+                      ? 'border-outline-variant bg-surface-container-lowest text-on-surface-variant'
+                      : 'border-status-ready-border bg-status-ready text-status-ready-text hover:bg-primary-container'
                   }`}
                 >
                   <span className="block font-medium">

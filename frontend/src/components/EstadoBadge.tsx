@@ -1,12 +1,16 @@
 import { cn } from '../lib/utils';
 
 const COLOR_ESTADO: Record<string, string> = {
-  Pendiente: 'bg-status-pending',
-  Pagado: 'bg-status-paid',
-  'En preparación': 'bg-status-preparing',
-  Listo: 'bg-status-ready',
-  Entregado: 'bg-status-delivered',
-  Cancelado: 'bg-status-cancelled',
+  Pendiente:
+    'border-status-pending-border bg-status-pending text-status-pending-text',
+  Pagado: 'border-status-paid-border bg-status-paid text-status-paid-text',
+  'En preparación':
+    'border-status-preparing-border bg-status-preparing text-status-preparing-text',
+  Listo: 'border-status-ready-border bg-status-ready text-status-ready-text',
+  Entregado:
+    'border-status-delivered-border bg-status-delivered text-status-delivered-text',
+  Cancelado:
+    'border-status-cancelled-border bg-status-cancelled text-status-cancelled-text',
 };
 
 interface Props {
@@ -18,8 +22,9 @@ export function EstadoBadge({ estado, className }: Props) {
   return (
     <span
       className={cn(
-        'inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold text-white shadow-sm',
-        COLOR_ESTADO[estado] ?? 'bg-outline',
+        'inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold',
+        COLOR_ESTADO[estado] ??
+          'border-outline-variant bg-surface-container text-on-surface-variant',
         className,
       )}
     >

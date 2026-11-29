@@ -20,7 +20,7 @@ export function ArmarPedido() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 sm:space-y-6">
       <PageHeader
         icono={<IconoCaja className="h-5 w-5" />}
         titulo="Confirma tu pedido"
@@ -34,7 +34,10 @@ export function ArmarPedido() {
       )}
 
       {isError && (
-        <p className="text-sm text-error" role="alert">
+        <p
+          className="rounded-xl border border-error/30 bg-error-container/60 p-4 text-sm text-error shadow-sm"
+          role="alert"
+        >
           No se pudo cargar el menú. Inténtalo de nuevo.
         </p>
       )}

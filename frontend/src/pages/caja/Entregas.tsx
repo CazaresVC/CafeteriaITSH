@@ -49,28 +49,28 @@ export function Entregas() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       <PageHeader
         icono={<IconoEntregas className="h-5 w-5" />}
         titulo="Pedidos listos"
         descripcion="Entrega los pedidos que cocina ya marcó como listos."
-        acciones={!isLoading && <Badge tono={lista.length > 0 ? 'info' : 'neutral'}>{lista.length} pendiente(s)</Badge>}
+        acciones={!isLoading && <Badge className="px-3 py-1.5 text-sm tabular-nums" tono={lista.length > 0 ? 'info' : 'neutral'}>{lista.length} pendiente(s)</Badge>}
       />
 
       {error && (
-        <p className="text-sm text-error" role="alert">
+        <p className="rounded-xl border border-error/30 bg-error-container p-4 text-sm text-on-error-container" role="alert">
           {error}
         </p>
       )}
 
       {isLoading && (
-        <p className="text-sm text-on-surface-variant" role="status">
+        <p className="rounded-xl border border-outline-variant bg-white p-4 text-sm text-on-surface-variant shadow-sm" role="status">
           Cargando pedidos…
         </p>
       )}
 
       {isError && (
-        <p className="text-sm text-error" role="alert">
+        <p className="rounded-xl border border-error/30 bg-error-container p-4 text-sm text-on-error-container" role="alert">
           No se pudieron cargar los pedidos listos. Inténtalo de nuevo.
         </p>
       )}
@@ -87,14 +87,14 @@ export function Entregas() {
           {lista.map((pedido) => (
             <li
               key={pedido.id}
-              className="flex flex-col gap-3 rounded-xl border border-status-ready/30 bg-surface-container-lowest p-4 shadow-sm"
+              className="flex flex-col gap-4 rounded-xl border border-outline-variant bg-white p-4 shadow-sm"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="font-heading text-2xl font-extrabold tracking-tight text-on-surface">
+                  <p className="font-heading text-3xl font-extrabold leading-tight tracking-tight tabular-nums text-on-surface">
                     {pedido.numero}
                   </p>
-                  <p className="mt-0.5 text-xs uppercase tracking-wide text-on-surface-variant">
+                  <p className="mt-1 text-xs font-medium uppercase tracking-wide tabular-nums text-on-surface-variant">
                     {horaCorta(pedido.creadoEn)}
                     {pedido.clienteNombre ? ` · ${pedido.clienteNombre}` : ' · Sin nombre'}
                   </p>
@@ -104,38 +104,40 @@ export function Entregas() {
 
               <ul className="divide-y divide-surface-container-high text-sm">
                 {pedido.lineas.map((linea) => (
-                  <li key={linea.id} className="flex items-center justify-between py-1.5">
+                  <li key={linea.id} className="flex min-h-11 items-center justify-between gap-2 py-2">
                     <span className="font-medium text-on-surface">
                       {linea.cantidad} × {linea.nombre}
                     </span>
-                    <span className="text-on-surface-variant">{formatearPrecio(linea.subtotal)}</span>
+                    <span className="shrink-0 font-semibold tabular-nums text-on-surface-variant">
+                      {formatearPrecio(linea.subtotal)}
+                    </span>
                   </li>
                 ))}
               </ul>
 
-              <div className="flex items-center justify-between border-t border-surface-container-high pt-2 text-sm">
+              <div className="flex items-center justify-between gap-2 border-t border-surface-container-high pt-3 text-sm">
                 <span className="font-medium text-on-surface-variant">Total</span>
-                <span className="font-heading text-lg font-bold text-on-surface">
+                <span className="font-heading text-xl font-extrabold tabular-nums text-primary">
                   {formatearPrecio(pedido.total)}
                 </span>
               </div>
 
               <div className="flex gap-2">
                 <Button
-                  className="min-h-11 flex-1"
+                  className="min-h-11 flex-1 text-base"
                   onClick={() => entregar(pedido.id)}
                   disabled={cambiarEstado.isPending}
                 >
-                  <IconoEntregar className="h-4 w-4" />
+                  <IconoEntregar className="h-5 w-5" />
                   Entregar
                 </Button>
                 <Button
                   variante="secondary"
-                  className="min-h-11"
+                  className="min-h-11 text-base"
                   onClick={() => setACancelar(pedido)}
                   disabled={cambiarEstado.isPending}
                 >
-                  <IconoCerrar className="h-4 w-4" />
+                  <IconoCerrar className="h-5 w-5" />
                   Cancelar
                 </Button>
               </div>

@@ -62,21 +62,17 @@ export function Menu() {
   );
 
   return (
-    <div className="space-y-5">
-      <section className="relative overflow-hidden rounded-xl border border-outline-variant/60 bg-surface-container-low p-5 sm:p-6">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full bg-primary-container/50 blur-2xl"
-        />
-        <div className="relative flex items-center gap-4">
+    <div className="space-y-5 sm:space-y-6">
+      <section className="relative overflow-hidden rounded-xl border border-outline-variant bg-white p-4 shadow-sm sm:p-6">
+        <div className="relative flex items-start gap-4">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary shadow-sm">
             <IconoCafe className="h-6 w-6" />
           </span>
           <div>
-            <p className="font-heading text-lg font-bold tracking-tight text-on-surface">
+            <p className="font-heading text-xl font-extrabold tracking-tight text-on-surface sm:text-2xl">
               ¡Buen día! Tu café, en buenas manos
             </p>
-            <p className="text-sm text-on-surface-variant">
+            <p className="mt-1 text-sm leading-relaxed text-on-surface-variant">
               Estos son los platillos publicados para hoy.
             </p>
           </div>
@@ -95,7 +91,7 @@ export function Menu() {
       )}
 
       {isError && (
-        <div className="space-y-3 rounded-xl border border-error/30 bg-error-container/40 p-4">
+        <div className="space-y-3 rounded-xl border border-error/30 bg-error-container/60 p-4 shadow-sm">
           <p className="text-sm text-error" role="alert">
             No se pudo cargar el menú. Inténtalo de nuevo.
           </p>
@@ -114,7 +110,7 @@ export function Menu() {
 
       {items && items.length > 0 && (
         <>
-          <div className="space-y-3">
+          <div className="space-y-4 rounded-xl border border-outline-variant bg-white p-4 shadow-sm sm:p-6">
             <Buscador
               etiqueta="Buscar platillo"
               value={busqueda}
@@ -133,7 +129,7 @@ export function Menu() {
               descripcion={`No hay platillos que coincidan con “${busqueda || categoria}”.`}
             />
           ) : (
-            <ul className="grid gap-4 sm:grid-cols-2">
+            <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {filtrados.map((item) => (
                 <PlatilloCard
                   key={item.id}

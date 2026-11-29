@@ -25,7 +25,7 @@ export function MisPedidos() {
   const activos = (pedidos ?? []).filter((p) => p.estado !== 'Entregado' && p.estado !== 'Cancelado');
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 sm:space-y-6">
       <PageHeader
         icono={<IconoEntregas className="h-5 w-5" />}
         titulo="Mis pedidos"
@@ -44,7 +44,10 @@ export function MisPedidos() {
       )}
 
       {isError && (
-        <p className="text-sm text-error" role="alert">
+        <p
+          className="rounded-xl border border-error/30 bg-error-container/60 p-4 text-sm text-error shadow-sm"
+          role="alert"
+        >
           No se pudieron cargar tus pedidos. Inténtalo de nuevo.
         </p>
       )}
@@ -65,7 +68,7 @@ export function MisPedidos() {
       )}
 
       {pedidos && pedidos.length > 0 && (
-        <ul className="space-y-3">
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {pedidos.map((pedido) => {
             const listo = pedido.estado === 'Listo';
             return (
@@ -73,33 +76,37 @@ export function MisPedidos() {
                 <Link
                   to={`/mis-pedidos/${pedido.id}`}
                   className={cn(
-                    'flex flex-col items-start justify-between gap-3 rounded-xl border bg-surface-container-lowest p-4 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:flex-row sm:items-center',
-                    listo ? 'border-status-ready/50' : 'border-outline-variant/70 hover:border-primary/40',
+                    'flex h-full flex-col justify-between gap-4 rounded-xl border bg-white p-4 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:p-6',
+                    listo
+                      ? 'border-status-ready-border'
+                      : 'border-outline-variant hover:border-primary/40',
                   )}
                 >
                   <div className="min-w-0">
-                    <p className="font-heading text-base font-bold text-on-surface">
+                    <p className="font-heading text-xl font-extrabold tracking-tight tabular-nums text-on-surface sm:text-2xl">
                       {pedido.numero}
                     </p>
-                    <p className="mt-0.5 text-xs font-medium uppercase tracking-wide text-on-surface-variant">
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
                       {pedido.tipo}
                     </p>
-                    <p className="text-xs text-outline">{formatearFecha(pedido.creadoEn)}</p>
+                    <p className="mt-1 text-xs tabular-nums text-on-surface-variant">
+                      {formatearFecha(pedido.creadoEn)}
+                    </p>
                     {pedido.fechaRecoleccion && (
-                      <p className="mt-1 flex items-center gap-1 text-xs font-medium text-on-surface-variant">
-                        <IconoReloj className="h-3.5 w-3.5" />
+                      <p className="mt-2 flex items-center gap-1 text-xs font-medium tabular-nums text-on-surface-variant">
+                        <IconoReloj className="h-3.5 w-3.5 shrink-0" />
                         Recoger: {formatearFecha(pedido.fechaRecoleccion)}
                       </p>
                     )}
                     {listo && (
-                      <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-status-ready/12 px-2.5 py-0.5 text-xs font-semibold text-status-ready">
+                      <Badge tono="success" className="mt-2">
                         ¡Listo para recoger!
-                      </span>
+                      </Badge>
                     )}
                   </div>
-                  <div className="flex w-full shrink-0 items-center justify-between gap-3 sm:w-auto sm:justify-end">
-                    <EstadoBadge estado={pedido.estado} />
-                    <span className="font-heading text-base font-bold text-on-surface">
+                  <div className="flex w-full shrink-0 items-center justify-between gap-3 border-t border-outline-variant/70 pt-3 sm:w-auto sm:justify-end sm:self-end sm:border-0 sm:pt-0">
+                    <EstadoBadge estado={pedido.estado} className="shrink-0" />
+                    <span className="font-heading text-lg font-extrabold tracking-tight tabular-nums text-on-surface sm:text-xl">
                       {formatearPrecio(pedido.total)}
                     </span>
                   </div>

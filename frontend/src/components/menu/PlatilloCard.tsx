@@ -18,13 +18,15 @@ export function PlatilloCard({ item, cantidad = 0, onCambiar }: Props) {
     <li
       aria-disabled={!item.disponible}
       className={cn(
-        'flex flex-col rounded-xl border bg-surface-container-lowest p-4 shadow-sm',
-        item.disponible ? 'border-outline-variant/70' : 'border-outline-variant/50 opacity-60',
+        'flex flex-col rounded-xl border bg-surface-container-lowest p-4 shadow-sm transition-colors sm:p-6',
+        item.disponible
+          ? 'border-outline-variant hover:border-primary/30'
+          : 'border-outline-variant/60 opacity-70',
       )}
     >
       <div className="flex items-start justify-between gap-3">
         <h3 className="font-heading text-base font-bold text-on-surface">{item.nombre}</h3>
-        <span className="shrink-0 font-heading text-lg font-extrabold tracking-tight text-primary">
+        <span className="shrink-0 font-heading text-lg font-extrabold tracking-tight text-primary tabular-nums">
           {formatearPrecio(item.precio)}
         </span>
       </div>
@@ -40,7 +42,7 @@ export function PlatilloCard({ item, cantidad = 0, onCambiar }: Props) {
       </div>
 
       {item.disponible && onCambiar && (
-        <div className="mt-4 flex items-center justify-between border-t border-surface-container-high pt-3">
+        <div className="mt-4 flex items-center justify-between border-t border-outline-variant/70 pt-4">
           <span className="text-sm font-medium text-on-surface-variant">Cantidad</span>
           <Stepper
             cantidad={cantidad}

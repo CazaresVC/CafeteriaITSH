@@ -4,11 +4,10 @@ import { cn } from '../../lib/utils';
 type Variante = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 const VARIANTES: Record<Variante, string> = {
-  primary:
-    'bg-primary text-on-primary shadow-sm hover:bg-primary/90 active:bg-primary/95',
+  primary: 'bg-primary text-on-primary shadow-sm hover:bg-primary/90 active:bg-primary/95',
   secondary:
-    'border border-primary bg-surface-container-lowest text-primary hover:bg-primary-container/50',
-  ghost: 'bg-transparent text-on-surface-variant hover:bg-surface-container',
+    'border border-primary bg-surface-container-lowest text-primary hover:bg-primary-container',
+  ghost: 'bg-transparent text-on-surface-variant hover:bg-primary-container hover:text-primary',
   danger: 'bg-error text-on-error shadow-sm hover:bg-error/90',
 };
 
