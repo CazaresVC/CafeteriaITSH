@@ -118,6 +118,7 @@ Configuración en Railway (dashboard):
 - **Pre-Deploy Command**: `node backend/dist/db/migrate.js`
 - **Start Command**: `node backend/dist/server.js` (o el `CMD` de la imagen)
 - **Healthcheck Path**: `/api/health`
+- **Puerto**: Railway proporciona `PORT`; la app y el HEALTHCHECK leen esa variable. `EXPOSE 3000` es solo metadato informativo y no fija el puerto de ejecución; la imagen declara `PORT=3000` únicamente como valor por defecto.
 - **Variables**: `NODE_ENV=production`, `PORT`, `DATABASE_URL`, `DATABASE_URL_MIGRACION`, `JWT_SECRET`, `CORS_ORIGIN`, `PRIVACIDAD_AVISO_VERSION=v1.0`, variables de pool/timeouts y notificaciones opcionales.
 - Si aparece una migración `007_*.sql`, actualizar la whitelist del `Dockerfile` antes de desplegar.
 

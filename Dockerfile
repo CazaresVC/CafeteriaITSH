@@ -38,8 +38,11 @@ FROM node:22.13.1-bookworm-slim AS production
 WORKDIR /app
 
 ENV NODE_ENV=production
+ENV PORT=3000
 
 COPY --chown=node:node backend/package.json backend/package-lock.json ./backend/
+
+USER node
 
 RUN npm ci --omit=dev --prefix backend --no-audit --no-fund
 
@@ -51,8 +54,6 @@ COPY --chown=node:node database/migrations/001_crear_esquema.sql ./database/migr
 COPY --chown=node:node database/migrations/002_seed_inicial.sql ./database/migrations/
 COPY --chown=node:node database/migrations/004_notificaciones.sql ./database/migrations/
 COPY --chown=node:node database/migrations/006_privacidad.sql ./database/migrations/
-
-USER node
 
 EXPOSE 3000
 
