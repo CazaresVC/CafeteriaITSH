@@ -102,6 +102,8 @@ jobs:
           cache-dependency-path: |
             backend/package-lock.json
             frontend/package-lock.json
+      - name: Verificar whitelist de migraciones
+        run: node backend/scripts/verificar-whitelist-migraciones.js
       - name: Backend
         working-directory: backend
         run: npm audit --omit=dev --audit-level=high

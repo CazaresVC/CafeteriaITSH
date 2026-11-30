@@ -35,6 +35,13 @@ function secretoJwt(): string {
   return secreto;
 }
 
+function origenCors(): string {
+  if (process.env.NODE_ENV === 'production') {
+    return requerido('CORS_ORIGIN');
+  }
+  return process.env.CORS_ORIGIN ?? 'http://localhost:5173';
+}
+
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   esProduccion: process.env.NODE_ENV === 'production',
@@ -50,7 +57,7 @@ export const env = {
   dbKeepAliveInitialDelayMs: numero('DB_KEEP_ALIVE_INITIAL_DELAY_MS', 0),
   jwtSecret: secretoJwt(),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '2h',
-  corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
+  corsOrigin: origenCors(),
   bcryptCost: 10,
   pedidoVentanaInicio: process.env.PEDIDO_VENTANA_INICIO ?? '00:00',
   pedidoVentanaFin: process.env.PEDIDO_VENTANA_FIN ?? '23:59',
