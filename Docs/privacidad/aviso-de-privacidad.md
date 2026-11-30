@@ -1,8 +1,8 @@
 # Aviso de Privacidad — Cafetería ITSH
 
 **Versión vigente**: `v1.0` (`PRIVACIDAD_AVISO_VERSION`)
-**Responsable del tratamiento**: PENDIENTE de confirmación por la patrocinadora.
-**Contacto**: PENDIENTE. No publicar hasta que se confirme correo y domicilio.
+**Responsable del tratamiento**: Vianey Cázares.
+**Contacto**: vianey.pruebas@gmail.com · Calle Melchor Ocampo N.° 26, Cerrada del Barrio de San Juan, Puebla.
 
 ## Datos que recabamos
 
@@ -31,7 +31,7 @@ El titular puede:
 - **Revocar o volver a otorgar** el consentimiento con `PATCH /api/privacidad/consentimiento`.
 - **Anonimizar** su cuenta con `DELETE /api/privacidad/mios`.
 
-Para rectificación, cancelación física u oposición, solicitar revisión humana al contacto pendiente de publicar. El borrado físico no está automatizado: se evalúa caso por caso contra la política de retención y las obligaciones fiscales.
+Para rectificación, cancelación física u oposición, solicitar revisión humana al correo de contacto indicado arriba. El borrado físico no está automatizado: se evalúa caso por caso contra la política de retención y las obligaciones fiscales.
 
 Las cuentas creadas antes de la versión `v1.0` no tienen consentimiento histórico registrado: deben otorgarlo con `PATCH /api/privacidad/consentimiento`. No se inventa consentimiento para fechas anteriores.
 
@@ -45,6 +45,4 @@ Si cambia la versión, el frontend y el backend dejarán de aceptar `versionAvis
 
 ## Pendiente antes de publicación
 
-- Nombre del responsable.
-- Correo y domicilio de contacto.
 - Revisión jurídica del Aviso.

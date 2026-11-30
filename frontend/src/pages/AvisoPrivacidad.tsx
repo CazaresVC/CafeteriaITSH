@@ -16,13 +16,34 @@ export function AvisoPrivacidad() {
         </CardHeader>
         <CardContent className="space-y-8 px-4 pb-6 text-sm leading-7 text-on-surface sm:px-8 sm:pb-8 sm:text-[15px]">
           <section
-            aria-label="Estado del responsable"
-            className="rounded-md border border-error/20 bg-error-container px-4 py-3 text-on-error-container"
+            aria-label="Responsable y contacto"
+            className="rounded-md border border-outline-variant bg-surface-container px-4 py-3 text-on-surface"
             role="note"
           >
-            <strong className="font-semibold">Responsable y contacto: PENDIENTE.</strong> Nombre,
-            correo, domicilio y revisión jurídica pendientes de confirmación por la patrocinadora.
-            No se publican datos de contacto inventados.
+            <h2 className="font-heading text-base font-bold text-on-surface">
+              Responsable y contacto
+            </h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-on-surface-variant marker:text-primary">
+              <li>
+                <strong className="font-semibold text-on-surface">
+                  Responsable del tratamiento:
+                </strong>{' '}
+                Vianey Cázares
+              </li>
+              <li>
+                <strong className="font-semibold text-on-surface">Correo electrónico:</strong>{' '}
+                <a className="text-primary hover:underline" href="mailto:vianey.pruebas@gmail.com">
+                  vianey.pruebas@gmail.com
+                </a>
+              </li>
+              <li>
+                <strong className="font-semibold text-on-surface">Domicilio:</strong> Calle
+                Melchor Ocampo N.° 26, Cerrada del Barrio de San Juan, Puebla.
+              </li>
+            </ul>
+            <p className="mt-2 text-sm text-on-surface-variant">
+              Revisión jurídica pendiente de confirmación.
+            </p>
           </section>
 
           <section className="space-y-3">
@@ -70,9 +91,9 @@ export function AvisoPrivacidad() {
             <p className="text-on-surface-variant">
               Puedes acceder y portar tus datos desde tu cuenta, revocar o volver a otorgar el
               consentimiento y solicitar la anonimización de tu cuenta. Para rectificación,
-              cancelación física u oposición, solicitar revisión humana al contacto pendiente de
-              publicar. El borrado físico no está automatizado y se evalúa caso por caso contra la
-              política de retención y las obligaciones fiscales.
+              cancelación física u oposición, solicitar revisión humana al correo de contacto
+              indicado arriba. El borrado físico no está automatizado y se evalúa caso por caso
+              contra la política de retención y las obligaciones fiscales.
             </p>
             <p className="text-on-surface-variant">
               Las cuentas creadas antes de la versión v1.0 no tienen consentimiento histórico

@@ -1,7 +1,7 @@
 # Registro de tratamientos — Cafetería ITSH
 
 **Versión**: 1.0 (Sprint 11)
-**Responsable**: PENDIENTE de confirmación.
+**Responsable**: Vianey Cázares.
 
 | Tratamiento | Datos | Titulares | Finalidad | Conservación |
 |---|---|---|---|---|
@@ -28,6 +28,5 @@ No se comparten datos con proveedores externos de pago: la pasarela es simulada 
 
 ## Pendiente
 
-- Responsable y contacto para derechos.
 - Definición formal del plazo de auditoría.
 - Revisión jurídica de transferencias y base legal.
