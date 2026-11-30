@@ -3,10 +3,8 @@
 -- Cuentas operativas iniciales SOLO PARA DESARROLLO/DEMO.
 -- Ejecutar DESPUÉS de 001_crear_esquema.sql y 002_seed_inicial.sql
 --
--- Credenciales de desarrollo (NUNCA usar en producción):
---   administrador : admin@cafeitsh.local    / Admin1234
---   cajero        : cajero@cafeitsh.local   / Cajero1234
---   cocinero      : cocinero@cafeitsh.local / Cocinero1234
+-- Cuentas de desarrollo/demo: ver Docs/demo-sprint5.md
+-- (SOLO DESARROLLO/DEMO — NUNCA PRODUCCIÓN).
 --
 -- Las contraseñas se almacenan únicamente como hash bcrypt (coste 10);
 -- no se guarda ninguna contraseña en texto plano.

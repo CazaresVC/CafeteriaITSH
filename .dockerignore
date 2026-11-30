@@ -1,0 +1,31 @@
+# Secretos y variables locales
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencias
+**/node_modules
+
+# Compilaciones locales
+**/dist
+
+# Git
+.git
+.gitignore
+
+# Respaldos SQL
+backup-*.sql
+
+# Cobertura de pruebas
+**/coverage
+
+# Datos de desarrollo y documentación
+database/seeds/
+specs/
+Docs/
+desing/
+*.md
+
+# Archivos temporales
+**/.DS_Store
+**/Thumbs.db

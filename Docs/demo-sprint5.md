@@ -23,7 +23,9 @@ menú → selección → pedido → pago → cocina → preparación → listo �
    demo es otro día, entrar como **Admin** → `/admin/menu`, elegir la fecha y pulsar
    **“Republicar menú del día”** (copia el menú más reciente en un clic).
 
-4. Cuentas de demo:
+4. Cuentas de demo — **SOLO DESARROLLO/DEMO — NUNCA PRODUCCIÓN.**
+
+   > Este es el único registro de credenciales ficticias de demostración; no las reutilices fuera de un entorno local.
 
    | Rol | Correo | Contraseña |
    | --- | --- | --- |
@@ -37,16 +39,16 @@ menú → selección → pedido → pago → cocina → preparación → listo �
 
 ## Guion
 
-1. **Cliente** (`cliente@cafeitsh.local`): abrir `/menu`, agregar platillos y confirmar el pedido
+1. **Cliente** (cuenta Cliente de la tabla anterior): abrir `/menu`, agregar platillos y confirmar el pedido
    en `/pedido`. Elegir hora de recolección ≥ 10 min y pagar en línea en `/pedido/pago`.
    - Esperado: el pedido queda `Pagado`.
 2. **Mis pedidos** (`/mis-pedidos`): el cliente ve su pedido en `Pagado`. La lista se refresca
    sola (polling).
-3. **Cocina** (`cocinero@cafeitsh.local`): en `/cocina` aparece el pedido pagado. Pulsar
+3. **Cocina** (cuenta Cocina de la tabla anterior): en `/cocina` aparece el pedido pagado. Pulsar
    *Iniciar preparación* → `En preparación`, luego *Marcar listo* → `Listo`.
 4. **Notificación**: en la barra del cliente aparece el badge *Avisos* con el aviso
    "Tu pedido está listo para recoger". Al abrir el detalle y pulsar el aviso se marca como visto.
-5. **(Opcional) Caja** (`cajero@cafeitsh.local`): capturar un pedido de mostrador en `/caja`
+5. **(Opcional) Caja** (cuenta Caja de la tabla anterior): capturar un pedido de mostrador en `/caja`
    (platillos, cantidades, cliente opcional) y cobrar en efectivo → `Pagado`.
 6. **Recogida**: la cocina pulsa *Marcar entregado* → `Entregado`. El cliente ve el estado final
    en `/mis-pedidos`.

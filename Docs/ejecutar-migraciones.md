@@ -16,10 +16,12 @@ Conéctate como administrador (por ejemplo `root`) y ejecuta:
 CREATE DATABASE IF NOT EXISTS cafe_itsh
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-CREATE USER IF NOT EXISTS 'cafe_admin'@'localhost' IDENTIFIED BY 'cafeContra';
+CREATE USER IF NOT EXISTS 'cafe_admin'@'localhost' IDENTIFIED BY '<password-local>';
 GRANT ALL PRIVILEGES ON cafe_itsh.* TO 'cafe_admin'@'localhost';
 FLUSH PRIVILEGES;
 ```
+
+> Elige `<password-local>` localmente y guárdalo solo en `backend/.env` dentro de `DATABASE_URL`; no lo versiones.
 
 ## Conexión
 
@@ -30,16 +32,26 @@ Los datos de acceso:
 | Servidor | `127.0.0.1:3306` |
 | Base de datos | `cafe_itsh` |
 | Usuario | `cafe_admin` |
-| Contraseña | `cafeContra` |
 | Charset | `utf8mb4` |
+
+La contraseña se elige localmente y se inyecta por `DATABASE_URL`; su valor no se documenta ni se versiona.
 
 ## Ejecutar los scripts (en orden)
 
-Desde la carpeta del proyecto. La forma más segura es redirigir el archivo con `<`, disponible en **CMD**:
+La forma recomendada y completa es el migrador de Node: aplica `001`, `002`, `004` y `006`, registra `migracion_aplicada` y compara checksums:
+
+```powershell
+cd backend
+npm.cmd run migrate
+```
+
+La ejecución manual es la ruta histórica y debe aplicar los cuatro scripts en ese orden. La redirección `<` está disponible en **CMD**:
 
 ```cmd
 mysql -u cafe_admin -p -h 127.0.0.1 -P 3306 cafe_itsh < database\migrations\001_crear_esquema.sql
 mysql -u cafe_admin -p -h 127.0.0.1 -P 3306 cafe_itsh < database\migrations\002_seed_inicial.sql
+mysql -u cafe_admin -p -h 127.0.0.1 -P 3306 cafe_itsh < database\migrations\004_notificaciones.sql
+mysql -u cafe_admin -p -h 127.0.0.1 -P 3306 cafe_itsh < database\migrations\006_privacidad.sql
 ```
 
 En **PowerShell** el `<` no existe, así que invoca CMD desde PowerShell (así se preservan los acentos UTF-8 del script):
@@ -47,11 +59,13 @@ En **PowerShell** el `<` no existe, así que invoca CMD desde PowerShell (así s
 ```powershell
 cmd /c "mysql -u cafe_admin -p -h 127.0.0.1 -P 3306 cafe_itsh < database\migrations\001_crear_esquema.sql"
 cmd /c "mysql -u cafe_admin -p -h 127.0.0.1 -P 3306 cafe_itsh < database\migrations\002_seed_inicial.sql"
+cmd /c "mysql -u cafe_admin -p -h 127.0.0.1 -P 3306 cafe_itsh < database\migrations\004_notificaciones.sql"
+cmd /c "mysql -u cafe_admin -p -h 127.0.0.1 -P 3306 cafe_itsh < database\migrations\006_privacidad.sql"
 ```
 
 > No uses `Get-Content ... | mysql` en PowerShell 5.1: el pipe recodifica el texto y corrompe los acentos (guarda los archivos `.sql` en UTF-8).
 
-**Importante:** ejecutar `001` antes que `002`. El `001` crea las tablas; el `002` inserta los datos base (roles, estados, transiciones, platillos y menú de ejemplo).
+**Importante:** ejecutar `001` antes que `002`, y luego `004` y `006`. El `001` crea las tablas; el `002` inserta los datos base; el `004` añade notificaciones y el `006` privacidad, matriz de roles y checksums.
 
 Si `mysql` no está en el PATH, usa la ruta completa:
 
@@ -71,6 +85,8 @@ mysql -u cafe_admin -p -h 127.0.0.1 -P 3306
 mysql> use cafe_itsh;
 mysql> source C:/cafeITSH/database/migrations/001_crear_esquema.sql;
 mysql> source C:/cafeITSH/database/migrations/002_seed_inicial.sql;
+mysql> source C:/cafeITSH/database/migrations/004_notificaciones.sql;
+mysql> source C:/cafeITSH/database/migrations/006_privacidad.sql;
 ```
 
 Usa `/` en las rutas (también sirve `\\`); evita `\` simple porque el cliente lo interpreta como escape.
@@ -80,7 +96,7 @@ Usa `/` en las rutas (también sirve `\\`); evita `\` simple porque el cliente l
 1. Abre DBeaver y crea una conexión a **MySQL** con los datos de la tabla de arriba.
 2. Abre el archivo `database/migrations/001_crear_esquema.sql` en un editor SQL.
 3. Selecciona toda la consulta y ejecuta (Alt+X o botón SQL → Execute SQL script).
-4. Repite con `database/migrations/002_seed_inicial.sql`.
+4. Repite con `002_seed_inicial.sql`, `004_notificaciones.sql` y `006_privacidad.sql`, en ese orden.
 
 ## Verificar que todo quedó bien
 
@@ -88,7 +104,7 @@ Usa `/` en las rutas (también sirve `\\`); evita `\` simple porque el cliente l
 mysql -u cafe_admin -p -h 127.0.0.1 -P 3306 cafe_itsh -e "SHOW TABLES;"
 ```
 
-Debe mostrar 15 tablas: `auditoria_privacidad`, `consentimiento`, `estado_pedido`, `menu_dia`, `migracion_aplicada`, `notificacion`, `pago`, `pedido`, `pedido_detalle`, `pedido_estado_historial`, `platillo`, `rol`, `transicion_estado`, `transicion_rol` y `usuario`.
+Debe mostrar 15 tablas: `auditoria_privacidad`, `consentimiento`, `estado_pedido`, `menu_dia`, `migracion_aplicada`, `notificacion`, `pago`, `pedido`, `pedido_detalle`, `pedido_estado_historial`, `platillo`, `rol`, `transicion_estado`, `transicion_rol` y `usuario` (esto requiere haber aplicado también `004` y `006`).
 
 Ver el menú de ejemplo del día:
 
@@ -119,3 +135,17 @@ npm.cmd run migrate
 - Si una migración ya aplicada cambia de contenido, el migrador avisa del checksum distinto; revisar antes de continuar.
 - La migración `006_privacidad.sql` agrega consentimiento, auditoría, matriz rol↔estado y `uq_platillo_nombre`.
 - Las pruebas de integración usan `DATABASE_URL_TEST`; ver `Docs/operacion/backups.md`.
+
+## Producción (Sprint 12) — Pre-deploy desde la imagen
+
+En Railway el build usa el `Dockerfile` de la raíz y el Pre-Deploy ejecuta:
+
+```powershell
+node backend/dist/db/migrate.js
+```
+
+La imagen contiene únicamente `001_crear_esquema.sql`, `002_seed_inicial.sql`,
+`004_notificaciones.sql` y `006_privacidad.sql` bajo `/app/database/migrations/`. Si se autoriza
+una migración nueva, hay que añadirla a la whitelist del `Dockerfile` antes de desplegar.
+En producción `migrate.ts` exige `DATABASE_URL_MIGRACION` con un usuario distinto del de runtime.
+No ejecutar este comando manualmente contra la BD productiva sin los Gates A–E y el respaldo PITR.

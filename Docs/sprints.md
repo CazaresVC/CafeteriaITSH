@@ -51,6 +51,8 @@ pagos con tarjeta/transferencia, captura de hora de recolección ni métricas de
 **Criterios**: `typecheck`, `test` (11 archivos/35 pruebas), `lint` y `build` en verde; mismas
 rutas y reglas de negocio; carrito persistente validado contra el menú vigente.
 
+> Conteo histórico del Sprint 7. El conteo verificado al preparar el Sprint 12 es 38/38.
+
 ---
 
 ## Sprint 1 — Fundamentos y autenticación
@@ -248,6 +250,9 @@ retención con revisión humana. No se incluyen promociones ni hosting (spec 012
 - Migración aplicada en `cafe_itsh` y `cafe_itsh_test`; verificación final sin huérfanos ni duplicados.
 - Ninguna dependencia npm nueva y ningún cambio en producción.
 
+> Cifras históricas del Sprint 11. El conteo verificado al preparar el Sprint 12 es
+> 141/141 unitarias backend, 5/5 de integración y 38/38 frontend.
+
 ---
 
 ### Refinamiento visual — Rediseño sin cambios de lógica (2026-11-28)
@@ -266,6 +271,34 @@ permisos, validaciones, textos legales, dependencias npm, integración con MySQL
 
 **Criterios**: `lint`, `typecheck`, `test` y `build` en verde en frontend (38/38 pruebas) y
 backend (141/141 pruebas); `git diff --check` sin errores; mismo comportamiento funcional.
+
+---
+
+## Sprint 12 — Despliegue a producción (preparación Docker)
+
+**Feature**: `specs/012-despliegue-produccion/`
+
+**Objetivo**: dejar lista la imagen multi-stage que sirve API y SPA en un solo puerto para
+Railway, con migraciones autorizadas, sin secretos ni seeds, y documentar el pipeline sin
+tocar lógica de negocio.
+
+**Entra**:
+- `Dockerfile` y `.dockerignore` en la raíz; `backend/` y `frontend/` intactos.
+- Imagen `cafe-itsh:local` construida con Node 22.13.1: `backend/dist`, `frontend/dist` y
+  `001`, `002`, `004`, `006`; `USER node`, `HEALTHCHECK` y sin `.env` ni seeds.
+- Verificación local con contenedor MySQL temporal aislado: `/api/health` 200, SPA 200,
+  fallback y 404 uniforme de `/api`.
+- Documentación actualizada para Railway con Dockerfile en lugar de Build Command.
+
+**No entra**:
+- Migraciones en producción, PITR real, credenciales definitivas, dominio HTTPS ni deploy.
+- Conexión GitHub–Railway, commits, pushes ni métodos de pago.
+
+**Estado**: Gates A–E pendientes; credenciales, PITR, autorización y datos legales siguen
+bloqueando la publicación.
+
+**Criterios para cerrar**: imagen verificada en Railway, PITR previo, 15 tablas y checksums,
+0 seeds demo, smoke read-only y evidencia en `Docs/qa/inventario-pruebas.md`.
 
 ---
 

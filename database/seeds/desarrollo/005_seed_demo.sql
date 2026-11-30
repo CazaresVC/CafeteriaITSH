@@ -4,15 +4,15 @@
 -- (Sprint 5). Crea un cliente demo con pedidos en distintos
 -- estados y una notificación de "pedido listo".
 --
--- Credenciales de desarrollo (NUNCA usar en producción):
---   cliente : cliente@cafeitsh.local / Cliente1234
+-- Cuenta de desarrollo/demo: ver Docs/demo-sprint5.md
+-- (SOLO DESARROLLO/DEMO — NUNCA PRODUCCIÓN).
 --
 -- Idempotente: usa INSERT IGNORE y guardas de existencia.
 -- ============================================================
 
 SET NAMES utf8mb4;
 
--- Cliente demo (hash bcrypt de 'Cliente1234', coste 10)
+-- Cliente demo (hash bcrypt de la contraseña de demostración, coste 10)
 INSERT IGNORE INTO usuario (nombre, correo, password_hash, rol_id)
 SELECT 'Cliente Demo', 'cliente@cafeitsh.local',
        '$2a$10$anoO3zWLPn1AIfhaJgHxDeTaQBo5XFUcaJG6.V875.8s6h0jTS6pe',

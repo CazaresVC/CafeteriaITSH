@@ -9,8 +9,8 @@ cd backend;  npm.cmd run dev   # http://localhost:3000
 cd frontend; npm.cmd run dev   # http://localhost:5173
 ```
 
-Credenciales demo: `admin@cafeitsh.local`/`Admin1234`, `cajero@cafeitsh.local`/`Cajero1234`,
-`cocinero@cafeitsh.local`/`Cocinero1234`, `cliente@cafeitsh.local`/`Cliente1234`.
+Credenciales demo **SOLO DESARROLLO/DEMO — NUNCA PRODUCCIÓN**: usar las cuentas documentadas en
+`Docs/demo-sprint5.md`.
 
 ## Recorrido por rol
 
