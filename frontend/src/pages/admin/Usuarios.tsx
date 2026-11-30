@@ -140,8 +140,8 @@ export function Usuarios() {
         onCerrar={cancelarEdicion}
         titulo={editando ? `Editar a ${editando.nombre}` : 'Nuevo usuario operativo'}
       >
-        <form className="grid gap-4" onSubmit={enviar}>
-          <div className="space-y-1">
+        <form className="grid gap-4 sm:grid-cols-2" onSubmit={enviar}>
+          <div className="space-y-1.5">
             <Label htmlFor="nombre">Nombre</Label>
             <Input
               id="nombre"
@@ -150,7 +150,7 @@ export function Usuarios() {
               required
             />
           </div>
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <Label htmlFor="correo">Correo</Label>
             <Input
               id="correo"
@@ -161,7 +161,7 @@ export function Usuarios() {
             />
           </div>
           {!editando && (
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <Label htmlFor="password">Contraseña</Label>
               <Input
                 id="password"
@@ -173,7 +173,7 @@ export function Usuarios() {
               />
             </div>
           )}
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <Label htmlFor="rol">Rol</Label>
             <Select
               id="rol"
@@ -187,12 +187,12 @@ export function Usuarios() {
             </Select>
           </div>
           {error && (
-            <p className="text-sm text-error" role="alert">
+            <p className="text-sm text-error sm:col-span-2" role="alert">
               {error}
             </p>
           )}
-          <div className="flex gap-2">
-            <Button type="submit" disabled={enviando} className="flex-1">
+          <div className="flex flex-col gap-2 sm:col-span-2 sm:flex-row">
+            <Button type="submit" disabled={enviando} className="sm:flex-1">
               {editando ? <IconoCheck className="h-4 w-4" /> : <IconoAgregar className="h-4 w-4" />}
               {enviando ? 'Guardando…' : editando ? 'Guardar cambios' : 'Crear usuario'}
             </Button>
@@ -218,12 +218,12 @@ export function Usuarios() {
               descripcion="Crea el primer cajero o cocinero con el formulario de arriba."
             />
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+            <div className="overflow-x-auto rounded-xl border border-outline-variant">
+              <table className="w-full min-w-[720px] text-left text-sm">
                 <caption className="sr-only">Usuarios operativos registrados</caption>
                 <thead>
                   <tr className="text-xs uppercase tracking-wide text-on-surface-variant">
-                    <th scope="col" className="rounded-l-lg bg-surface-container px-4 py-3 font-semibold">
+                    <th scope="col" className="bg-surface-container px-4 py-3 font-semibold">
                       Nombre
                     </th>
                     <th scope="col" className="bg-surface-container px-4 py-3 font-semibold">
@@ -235,7 +235,7 @@ export function Usuarios() {
                     <th scope="col" className="bg-surface-container px-4 py-3 font-semibold">
                       Estado
                     </th>
-                    <th scope="col" className="rounded-r-lg bg-surface-container px-4 py-3">
+                    <th scope="col" className="bg-surface-container px-4 py-3 text-right font-semibold">
                       <span className="sr-only">Acciones</span>
                     </th>
                   </tr>
@@ -244,7 +244,7 @@ export function Usuarios() {
                   {usuarios.map((usuario) => (
                     <tr
                       key={usuario.id}
-                      className="border-b border-surface-container-high odd:bg-surface-container-low/40"
+                      className="border-b border-outline-variant/70 last:border-b-0 odd:bg-surface-container-low/30"
                     >
                       <td className="px-4 py-3 font-medium text-on-surface">{usuario.nombre}</td>
                       <td className="px-4 py-3 text-on-surface-variant">{usuario.correo}</td>

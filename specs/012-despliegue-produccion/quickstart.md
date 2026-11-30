@@ -2,14 +2,14 @@
 
 ## Estado permitido en este momento
 
-Solo se han creado/revisado documentos. **No ejecutar migraciones, seeds, integración contra producción ni despliegues** hasta completar las compuertas A–E de `plan.md`.
+Código e imagen verificados localmente: `cafe-itsh:local` con Node 22.13.1, health/SPA en verde y pruebas unitarias, de integración y de build en verde. **No ejecutar migraciones, seeds ni despliegues contra producción** hasta completar y aprobar formalmente las compuertas A–E de `plan.md`.
 
 ## Requisitos
 
-- Node.js 22.
+- Node.js 22.13.1 (fijado en el `Dockerfile`).
 - MySQL 8 en Railway, privado, con `cafe_itsh_prod` en `utf8mb4_unicode_ci`.
 - Repo desplegado desde GitHub en un único servicio de Railway.
-- Acceso al dashboard de Railway para Build, Deploy, Variables, Networking y Backups.
+- Acceso al dashboard de Railway para Deploy, Variables, Networking y Backups; el Build se resuelve con el `Dockerfile`.
 
 ## 1. Verificación local de documentos
 
@@ -91,14 +91,35 @@ En Railway:
 4. Registrar fecha/hora del respaldo base en `Docs/operacion/backups.md`.
 5. No migrar si PITR fue activado después de la primera migración sin respaldo verificable.
 
-## 5. Configuración en Railway (dashboard)
+## 5. Imagen Docker y configuración en Railway
 
-- **Build Command**: `npm ci --include=dev --prefix backend && npm ci --include=dev --prefix frontend && npm run build --prefix backend && npm run build --prefix frontend`
+El `Dockerfile` de la raíz sustituye al Build Command del dashboard: construye `backend/dist`,
+`frontend/dist` y copia solo `001`, `002`, `004` y `006` de `database/migrations/`. No incluye
+seeds ni archivos `.env`; `.dockerignore` excluye secretos, `node_modules`, `dist`, respaldos y
+documentación.
+
+Verificación local (Docker Desktop; el CLI está fuera del `PATH`):
+
+```powershell
+$env:PATH = 'C:\Users\Viane\AppData\Local\Programs\DockerDesktop\resources\bin;' + $env:PATH
+$docker = 'C:\Users\Viane\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe'
+& $docker build -t cafe-itsh:local .
+& $docker run --rm --entrypoint sh cafe-itsh:local -c 'ls backend/dist/server.js backend/dist/db/migrate.js frontend/dist/index.html database/migrations; test ! -e backend/.env && echo SIN_SECRETOS'
+```
+
+Para probar el arranque se crean red y contenedor MySQL **nuevos** y descartables, sin tocar
+contenedores existentes; se inyectan `DATABASE_URL` hacia `cafe_itsh_test`, `JWT_SECRET` y
+`CORS_ORIGIN`, y se comprueban `/api/health`, `/` y un 404 de `/api`. El usuario `cafe_test` de
+`backups.md` solo tiene grant desde `127.0.0.1`, por lo que no sirve desde otro contenedor.
+
+Configuración en Railway (dashboard):
+
+- **Build**: imagen desde el `Dockerfile` de la raíz; sin Build Command ni `railway.json` ni `.railway/`.
 - **Pre-Deploy Command**: `node backend/dist/db/migrate.js`
-- **Start Command**: `node backend/dist/server.js`
+- **Start Command**: `node backend/dist/server.js` (o el `CMD` de la imagen)
 - **Healthcheck Path**: `/api/health`
 - **Variables**: `NODE_ENV=production`, `PORT`, `DATABASE_URL`, `DATABASE_URL_MIGRACION`, `JWT_SECRET`, `CORS_ORIGIN`, `PRIVACIDAD_AVISO_VERSION=v1.0`, variables de pool/timeouts y notificaciones opcionales.
-- No crear `railway.json` ni `.railway/`.
+- Si aparece una migración `007_*.sql`, actualizar la whitelist del `Dockerfile` antes de desplegar.
 
 ## 6. Migración controlada
 

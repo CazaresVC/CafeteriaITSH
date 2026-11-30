@@ -43,7 +43,7 @@ export function PanelLateral({ abierto, onCerrar, titulo, children }: Props) {
         type="button"
         aria-label="Cerrar panel"
         onClick={onCerrar}
-        className="absolute inset-0 bg-on-surface/40 backdrop-blur-sm"
+        className="absolute inset-0 bg-on-surface/35 backdrop-blur-sm"
       />
       <aside
         ref={panelRef}
@@ -51,15 +51,15 @@ export function PanelLateral({ abierto, onCerrar, titulo, children }: Props) {
         aria-modal="true"
         aria-label={titulo}
         tabIndex={-1}
-        className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-surface-bright shadow-xl focus:outline-none"
+        className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-white shadow-xl focus:outline-none"
       >
-        <header className="flex items-center justify-between gap-3 border-b border-outline-variant/60 px-5 py-4">
+        <header className="flex items-center justify-between gap-3 border-b border-outline-variant px-5 py-4">
           <h2 className="font-heading text-lg font-bold text-on-surface">{titulo}</h2>
           <button
             type="button"
             onClick={onCerrar}
             aria-label="Cerrar panel"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-on-surface-variant hover:bg-primary-container hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <IconoCerrar className="h-5 w-5" />
           </button>

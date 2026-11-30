@@ -8,8 +8,10 @@
 ## Respaldo (antes de cualquier cambio)
 
 ```powershell
-& "C:\mysql-9.7.2-winx64\bin\mysqldump.exe" -u cafe_admin --password=cafeContra -h 127.0.0.1 -P 3306 --default-character-set=utf8mb4 --single-transaction --no-tablespaces --skip-masking-policies --skip-column-statistics --result-file="C:\cafeITSH\backup-antes-privacidad.sql" cafe_itsh
+& "C:\mysql-9.7.2-winx64\bin\mysqldump.exe" -u cafe_admin -p -h 127.0.0.1 -P 3306 --default-character-set=utf8mb4 --single-transaction --no-tablespaces --skip-masking-policies --skip-column-statistics --result-file="C:\cafeITSH\backup-antes-privacidad.sql" cafe_itsh
 ```
+
+> El cliente pedirá la contraseña localmente; no se escribe en el comando ni se versiona.
 
 ## Aplicar migraciones
 
@@ -59,7 +61,7 @@ Sin `--confirm` solo imprime candidatos. Los plazos se configuran en `.env`.
 ## Verificación manual de BD
 
 ```powershell
-& "C:\mysql-9.7.2-winx64\bin\mysql.exe" -u cafe_admin --password=cafeContra -h 127.0.0.1 -P 3306 cafe_itsh < backend\scripts\verificar-bd.sql
+& "C:\mysql-9.7.2-winx64\bin\mysql.exe" -u cafe_admin -p -h 127.0.0.1 -P 3306 cafe_itsh < backend\scripts\verificar-bd.sql
 ```
 
 ## Privacidad en la UI

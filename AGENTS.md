@@ -72,7 +72,6 @@ uso de IA generativa del proyecto se documentan en `Docs/stack-y-uso-ia.md`.
 
 ## Demo (credenciales de desarrollo)
 
-`cliente@cafeitsh.local`/`Cliente1234`, `cajero@cafeitsh.local`/`Cajero1234`,
-`cocinero@cafeitsh.local`/`Cocinero1234`, `admin@cafeitsh.local`/`Admin1234`. Guion completo en
-`docs/demo-sprint5.md`. No versionar `backend/.env` (crear desde `.env.example`; requiere
+Credenciales ficticias **SOLO DESARROLLO/DEMO — NUNCA PRODUCCIÓN**: guion único en
+`Docs/demo-sprint5.md`. No versionar `backend/.env` (crear desde `.env.example`; requiere
 `DATABASE_URL` y `JWT_SECRET`; `SET`-ups de notificación opcionales).

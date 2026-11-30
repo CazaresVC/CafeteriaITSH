@@ -8,7 +8,7 @@ export function CocinaLayout() {
         {
           to: '/cocina',
           etiqueta: 'Pedidos',
-          icono: <IconoCocina className="h-4 w-4" />,
+          icono: <IconoCocina className="h-5 w-5" />,
           end: true,
         },
       ]}

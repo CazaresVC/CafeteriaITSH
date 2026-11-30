@@ -146,12 +146,12 @@ export function Platillos() {
               descripcion={`No hay platillos que coincidan con “${busqueda || categoria}”.`}
             />
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+            <div className="overflow-x-auto rounded-xl border border-outline-variant">
+              <table className="w-full min-w-[640px] text-left text-sm">
                 <caption className="sr-only">Catálogo de platillos registrados</caption>
                 <thead>
                   <tr className="text-xs uppercase tracking-wide text-on-surface-variant">
-                    <th scope="col" className="rounded-l-lg bg-surface-container px-4 py-3 font-semibold">
+                    <th scope="col" className="bg-surface-container px-4 py-3 font-semibold">
                       Nombre
                     </th>
                     <th scope="col" className="bg-surface-container px-4 py-3 font-semibold">
@@ -160,7 +160,7 @@ export function Platillos() {
                     <th scope="col" className="bg-surface-container px-4 py-3 font-semibold">
                       Estado
                     </th>
-                    <th scope="col" className="rounded-r-lg bg-surface-container px-4 py-3">
+                    <th scope="col" className="bg-surface-container px-4 py-3 text-right font-semibold">
                       <span className="sr-only">Acciones</span>
                     </th>
                   </tr>
@@ -169,7 +169,7 @@ export function Platillos() {
                   {filtrados.map((platillo) => (
                     <tr
                       key={platillo.id}
-                      className="border-b border-surface-container-high odd:bg-surface-container-low/40"
+                      className="border-b border-outline-variant/70 last:border-b-0 odd:bg-surface-container-low/30"
                     >
                       <td className="px-4 py-3 font-medium text-on-surface">{platillo.nombre}</td>
                       <td className="px-4 py-3">

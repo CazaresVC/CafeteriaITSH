@@ -2,7 +2,7 @@
 
 **Input**: `specs/012-despliegue-produccion/spec.md`, `plan.md`, `research.md`, `quickstart.md`
 
-**Prerequisites**: Node.js 22, Railway con MySQL privado, dominio HTTPS definido, datos legales pendientes confirmados como bloqueador.
+**Prerequisites**: Node.js 22.13.1, Railway con MySQL privado, dominio HTTPS por definir (bloqueante), datos legales pendientes confirmados como bloqueador.
 
 **Tests**: Sin dependencias npm nuevas. Backend usa Vitest; frontend usa Vitest + ESLint; integración solo contra `DATABASE_URL_TEST`.
 
@@ -17,7 +17,7 @@
 - [x] T005 Crear `tasks.md` con tareas independientes por fase
 - [x] T006 Crear `checklists/requirements.md` y revisar coherencia con specs 001–011
 
-**Exit**: Gate A aprobado.
+**Exit**: revisión de Gate A completada; aprobación formal pendiente.
 
 ## Phase 2: Backend listo para producción
 
@@ -30,7 +30,7 @@
 - [x] T013 Documentar variables nuevas en `backend/.env.example` sin secretos reales
 - [x] T014 Ejecutar `npm.cmd test`, `npm.cmd run typecheck` y `npm.cmd run build` en backend
 
-**Exit**: Gate B para backend; sin errores de tipos ni tests regresivos.
+**Exit**: Gate B para backend verificado localmente; aprobación formal pendiente.
 
 ## Phase 3: Separación de pruebas y privacidad en UI
 
@@ -42,20 +42,23 @@
 - [x] T020 Ejecutar `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test` y `npm.cmd run build` en frontend
 - [x] T021 Verificar que ningún smoke ni test de producción escriba datos ni use credenciales DB
 
-**Exit**: Gate B para frontend; Gate E parcial; datos legales siguen pendientes.
+**Exit**: Gate B para frontend y Gate E parcial verificados localmente; aprobación formal pendiente; datos legales siguen pendientes.
 
 ## Phase 4: Configuración de Railway y compuertas previas
 
 - [ ] T022 Crear proyecto `cafe-itsh` y servicio web desde GitHub
 - [ ] T023 Crear servicio MySQL privado y base `cafe_itsh_prod` con `utf8mb4_unicode_ci`
 - [ ] T024 Crear usuario DML `cafe_app` y usuario DDL/DML `cafe_migrate` limitados a `cafe_itsh_prod.*`
-- [ ] T025 Configurar Build, Pre-deploy, Start y Healthcheck en dashboard según `quickstart.md`
+- [ ] T025 Configurar Railway desde el `Dockerfile` de la raíz: sin Build Command, mantener Pre-deploy `node backend/dist/db/migrate.js`, Start y Healthcheck `/api/health` según `quickstart.md`
 - [ ] T026 Configurar variables de entorno sin secretos en el repo
 - [ ] T027 Activar PITR en Backups antes de cualquier migración y documentar fecha/hora del respaldo base
 - [ ] T028 Verificar forma de credenciales y permisos sin imprimir secretos
-- [ ] T029 Ejecutar Gate E local completo: backend `test`, `typecheck`, `build`, `test:integration`; frontend `lint`, `typecheck`, `test`, `build`; sin apuntar a producción
+- [x] T029 Ejecutar Gate E local completo: backend `test` 141/141, `typecheck`, `build` e integración 5/5; frontend `lint`, `typecheck`, `test` 38/38 y `build`; sin apuntar a producción
+- [x] T048 Construir imagen local `cafe-itsh:local` con el `Dockerfile` de la raíz e inspeccionar artefactos, migraciones y ausencia de secretos.
+- [x] T049 Probar el contenedor con MySQL temporal aislado (`cafe_itsh_test`), verificando `/api/health`, SPA y 404 de `/api`, sin tocar contenedores existentes.
+- [ ] T050 Actualizar la whitelist de migraciones del `Dockerfile` si aparecen nuevas migraciones autorizadas.
 
-**Exit**: Gates B, C, D y E aprobados. Solo entonces se habilita Phase 5.
+**Exit**: Gates B, C, D y E aprobados formalmente. Solo entonces se habilita Phase 5.
 
 ## Phase 5: Migración y verificación controlada
 
@@ -73,14 +76,14 @@
 
 - [ ] T037 Repetir verificaciones backend: `npm.cmd test`, `npm.cmd run typecheck`, `npm.cmd run build`, `npm.cmd run test:integration`
 - [ ] T038 Repetir verificaciones frontend: `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test`, `npm.cmd run build`
-- [ ] T039 Confirmar 124 unitarias backend, 5 integración y 35 frontend en verde o actualizar inventario con el conteo real
-- [ ] T040 Confirmar que no hay dependencias npm nuevas
-- [ ] T041 Actualizar `Docs/operacion/backups.md` con PITR, restore y evidencia
-- [ ] T042 Actualizar `Docs/ejecutar-migraciones.md` con comandos de producción y usuario de migración
+- [x] T039 Confirmar conteo real en verde: 141 unitarias backend, 5 integración y 38 frontend (inventario actualizable después del cierre)
+- [x] T040 Confirmar que no hay dependencias npm nuevas
+- [x] T041 Documentar en `Docs/operacion/backups.md` PITR, restore y verificación Docker local; fecha/hora real de PITR pendiente
+- [x] T042 Actualizar `Docs/ejecutar-migraciones.md` con comandos de producción y usuario de migración
 - [ ] T043 Actualizar `Docs/qa/inventario-pruebas.md` con ejecución final y smoke
 - [ ] T044 Actualizar tareas ya ejecutadas de `specs/010-quality-assurance/tasks.md`
-- [ ] T045 Añadir Sprint 12 a `Docs/sprints.md`
-- [ ] T046 Actualizar `specs/012-despliegue-produccion/checklists/requirements.md` con estado real
+- [x] T045 Añadir Sprint 12 a `Docs/sprints.md`
+- [x] T046 Actualizar `specs/012-despliegue-produccion/checklists/requirements.md` con estado real
 - [ ] T047 Confirmar que responsable, correo, domicilio y revisión jurídica siguen `PENDIENTE`
 
 **Exit**: SC-009 y SC-010; cierre de spec.
@@ -89,7 +92,7 @@
 
 - T007–T014 dependen de Gate A.
 - T015–T021 dependen de backend y frontend compilables localmente.
-- T022–T029 dependen de Gate B y de acceso al dashboard de Railway.
+- T022–T028 dependen de Gate B y de acceso al dashboard de Railway; T029 es local y no requiere Railway.
 - T030–T036 dependen de Gates B, C, D y E.
 - T037–T047 dependen de todas las fases anteriores.
 

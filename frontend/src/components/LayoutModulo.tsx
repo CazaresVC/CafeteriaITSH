@@ -53,8 +53,8 @@ export function LayoutModulo({ enlaces = [], acciones, barraInferior = [] }: Pro
 
   return (
     <div className="min-h-screen">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-outline-variant/60 bg-surface-bright lg:flex">
-        <div className="flex items-center gap-3 border-b border-outline-variant/60 px-5 py-5">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-outline-variant bg-white lg:flex">
+        <div className="flex items-center gap-3 border-b border-outline-variant px-5 py-5">
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-on-primary shadow-sm">
             <IconoCafe className="h-6 w-6" />
           </span>
@@ -77,14 +77,14 @@ export function LayoutModulo({ enlaces = [], acciones, barraInferior = [] }: Pro
                   className={cn(
                     ENLACE_ESCRITORIO,
                     enlaceActivo(enlace, ubicacion)
-                      ? 'bg-primary-container text-on-primary-container'
-                      : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface',
+                      ? 'bg-primary-container font-semibold text-primary'
+                      : 'text-on-surface-variant hover:bg-primary-container hover:text-primary',
                   )}
                 >
                   {enlace.icono}
                   <span className="flex-1">{enlace.etiqueta}</span>
                   {enlace.contador !== undefined && enlace.contador > 0 && (
-                    <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-status-ready px-1.5 text-xs font-bold text-white">
+                    <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-primary-container px-1.5 text-xs font-bold text-primary tabular-nums">
                       {enlace.contador}
                     </span>
                   )}
@@ -95,9 +95,9 @@ export function LayoutModulo({ enlaces = [], acciones, barraInferior = [] }: Pro
         </nav>
 
         {usuario && (
-          <div className="border-t border-outline-variant/60 p-4">
+          <div className="border-t border-outline-variant p-4">
             <div className="mb-3 flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-container text-sm font-bold text-on-primary-container">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-container text-sm font-bold text-primary">
                 {iniciales(usuario.nombre)}
               </span>
               <div className="min-w-0">
@@ -116,15 +116,15 @@ export function LayoutModulo({ enlaces = [], acciones, barraInferior = [] }: Pro
       </aside>
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 border-b border-outline-variant/60 bg-surface-bright/90 backdrop-blur">
-          <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
+        <header className="sticky top-0 z-20 border-b border-outline-variant bg-white/95 backdrop-blur-sm">
+          <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6 xl:px-8">
             <button
               ref={botonMenuRef}
               type="button"
               onClick={() => setDrawerAbierto(true)}
               aria-label="Abrir menú de navegación"
               aria-expanded={drawerAbierto}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-on-surface-variant transition-colors hover:bg-primary-container hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:hidden"
             >
               <IconoHamburguesa className="h-5 w-5" />
             </button>
@@ -142,7 +142,7 @@ export function LayoutModulo({ enlaces = [], acciones, barraInferior = [] }: Pro
               {acciones}
               {usuario && (
                 <span
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-container text-sm font-bold text-on-primary-container lg:hidden"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-container text-sm font-bold text-primary lg:hidden"
                   aria-label={usuario.nombre}
                 >
                   {iniciales(usuario.nombre)}
@@ -154,8 +154,8 @@ export function LayoutModulo({ enlaces = [], acciones, barraInferior = [] }: Pro
 
         <main
           className={cn(
-            'mx-auto max-w-6xl p-4 sm:p-6',
-            barraInferior.length > 0 && 'pb-24 lg:pb-6',
+            'mx-auto max-w-6xl p-4 sm:p-6 xl:p-8',
+            barraInferior.length > 0 && 'pb-24 lg:pb-8',
           )}
         >
           <Outlet />

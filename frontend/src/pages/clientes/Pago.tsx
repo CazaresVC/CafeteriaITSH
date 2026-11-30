@@ -44,7 +44,7 @@ export function Pago() {
 
   if (pedidoId === undefined) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-4 sm:space-y-6">
         <PageHeader titulo="Pago" />
         <p className="text-sm text-on-surface-variant">No hay un pedido para pagar.</p>
         <Link
@@ -58,7 +58,7 @@ export function Pago() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 sm:space-y-6">
       <PageHeader
         titulo="Pago del pedido"
         descripcion="Confirma el pago en línea para enviar tu pedido a cocina."
@@ -78,38 +78,42 @@ export function Pago() {
 
       {pedidoActual && (
         <>
-          <div className="rounded-xl border border-outline-variant/70 bg-surface-container-lowest p-4 shadow-sm">
+          <div className="rounded-xl border border-outline-variant bg-white p-4 shadow-sm sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs uppercase tracking-wide text-on-surface-variant">Folio</p>
-                <p className="font-heading text-2xl font-extrabold tracking-tight text-on-surface">
+                <p className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                  Folio
+                </p>
+                <p className="font-heading text-3xl font-extrabold tracking-tight tabular-nums text-on-surface">
                   {pedidoActual.numero}
                 </p>
               </div>
-              <EstadoBadge estado={pedidoActual.estado} />
+              <EstadoBadge estado={pedidoActual.estado} className="shrink-0" />
             </div>
 
-            <ul className="mt-4 divide-y divide-surface-container-high">
+            <ul className="mt-4 divide-y divide-outline-variant/70">
               {pedidoActual.lineas.map((linea) => (
-                <li key={linea.id} className="flex items-center justify-between py-2 text-sm">
-                  <span className="text-on-surface-variant">
+                <li key={linea.id} className="flex items-center justify-between gap-3 py-3 text-sm">
+                  <span className="tabular-nums text-on-surface-variant">
                     {linea.cantidad} × {linea.nombre}
                   </span>
-                  <span className="font-medium text-on-surface">{formatearPrecio(linea.subtotal)}</span>
+                  <span className="font-semibold tabular-nums text-on-surface">
+                    {formatearPrecio(linea.subtotal)}
+                  </span>
                 </li>
               ))}
             </ul>
 
             {pedidoActual.fechaRecoleccion && (
-              <p className="mt-3 flex items-center gap-2 rounded-lg bg-surface-container p-3 text-sm text-on-surface-variant">
+              <p className="mt-4 flex items-center gap-2 rounded-xl border border-outline-variant/70 bg-surface-container p-4 text-sm text-on-surface-variant">
                 <IconoReloj className="h-4 w-4 shrink-0" />
                 Recoger: {formatearFechaHora(pedidoActual.fechaRecoleccion)}
               </p>
             )}
 
-            <div className="mt-3 flex items-center justify-between border-t border-surface-container-high pt-3">
-              <span className="text-sm font-medium text-on-surface-variant">Total</span>
-              <span className="font-heading text-3xl font-extrabold tracking-tight text-primary">
+            <div className="mt-4 flex items-center justify-between border-t border-outline-variant pt-4">
+              <span className="text-sm font-semibold text-on-surface-variant">Total</span>
+              <span className="font-heading text-3xl font-extrabold tracking-tight tabular-nums text-primary">
                 {formatearPrecio(pedidoActual.total)}
               </span>
             </div>
@@ -117,14 +121,14 @@ export function Pago() {
 
           {pedidoActual.estado === 'Pagado' ? (
             <div
-              className="flex items-start gap-2 rounded-xl border border-primary/30 bg-primary-container/60 p-4 text-sm text-on-primary-container"
+              className="flex items-start gap-2 rounded-xl border border-status-paid-border bg-status-paid p-4 text-sm font-medium text-status-paid-text"
               role="status"
             >
               <span>Pago aprobado. Tu pedido está en preparación en la fila de cocina.</span>
             </div>
           ) : (
             <>
-              <div className="flex items-start gap-2 rounded-xl border border-outline-variant/70 bg-surface-container-low p-3 text-sm text-on-surface-variant">
+              <div className="flex items-start gap-2 rounded-xl border border-outline-variant bg-surface-container-low p-4 text-sm leading-relaxed text-on-surface-variant">
                 <IconoInfo className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>Este proceso es simulado y no captura datos de tarjeta.</span>
               </div>
@@ -136,7 +140,7 @@ export function Pago() {
               <Button
                 onClick={() => pagar.mutate({ id: pedidoId })}
                 disabled={pagar.isPending}
-                className="w-full min-h-12 text-base"
+                className="w-full min-h-12 text-base font-bold"
               >
                 <IconoPago className="h-5 w-5" />
                 {pagar.isPending ? 'Procesando…' : 'Pagar en línea'}

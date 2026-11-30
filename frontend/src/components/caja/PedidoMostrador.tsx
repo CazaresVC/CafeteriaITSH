@@ -127,8 +127,8 @@ export function PedidoMostrador({
   }
 
   return (
-    <form className="space-y-4" onSubmit={enviar} noValidate>
-      <div className="space-y-1 sm:max-w-sm">
+    <form className="space-y-4 sm:space-y-5" onSubmit={enviar} noValidate>
+      <div className="space-y-2 sm:max-w-md">
         <Label htmlFor="mostrador-cliente">Cliente (opcional)</Label>
         <Input
           id="mostrador-cliente"
@@ -138,7 +138,7 @@ export function PedidoMostrador({
         />
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-3 rounded-xl border border-outline-variant bg-white p-4 shadow-sm">
         <Buscador
           etiqueta="Buscar producto"
           value={busqueda}
@@ -157,15 +157,15 @@ export function PedidoMostrador({
           descripcion={`No hay productos que coincidan con “${busqueda || categoria}”.`}
         />
       ) : (
-        <ul className="divide-y divide-surface-container-high overflow-hidden rounded-xl border border-outline-variant/70 bg-surface-container-lowest shadow-sm">
+        <ul className="divide-y divide-surface-container-high overflow-hidden rounded-xl border border-outline-variant bg-white shadow-sm">
           {filtrados.map((item) => {
             const cantidad = cantidades[item.id] ?? 0;
             return (
-              <li key={item.id} className="flex flex-wrap items-center gap-3 px-4 py-3.5">
+              <li key={item.id} className="flex min-h-14 flex-wrap items-center gap-3 px-4 py-3 sm:px-5">
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-on-surface">{item.nombre}</p>
+                  <p className="font-heading text-base font-bold text-on-surface">{item.nombre}</p>
                   <div className="mt-1 flex flex-wrap items-center gap-2">
-                    <span className="font-heading text-sm font-bold text-primary">
+                    <span className="font-heading text-base font-bold tabular-nums text-primary">
                       {formatearPrecio(item.precio)}
                     </span>
                     {item.categoria && <Badge tono="neutral">{item.categoria}</Badge>}
@@ -184,15 +184,15 @@ export function PedidoMostrador({
         </ul>
       )}
 
-      <div className="sticky bottom-20 z-10 rounded-xl border border-outline-variant/70 bg-surface-container-lowest/95 p-4 shadow-lg backdrop-blur lg:bottom-4">
+      <div className="sticky bottom-20 z-10 rounded-xl border border-outline-variant bg-white/95 p-4 shadow-md backdrop-blur lg:bottom-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-medium text-on-surface-variant">
+            <p className="text-sm font-medium tabular-nums text-on-surface-variant">
               {lineas.length} platillo{lineas.length === 1 ? '' : 's'}
             </p>
             <p
               data-testid="total-mostrador"
-              className="font-heading text-3xl font-extrabold tracking-tight text-primary"
+              className="font-heading text-3xl font-extrabold tracking-tight tabular-nums text-primary sm:text-4xl"
             >
               {formatearPrecio(total)}
             </p>

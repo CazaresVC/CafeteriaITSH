@@ -60,14 +60,14 @@ export function DrawerLateral({ abierto, onCerrar, enlaces, usuario, onSalir }: 
         type="button"
         aria-label="Cerrar menú de navegación"
         onClick={onCerrar}
-        className="absolute inset-0 bg-on-surface/40 backdrop-blur-sm"
+        className="absolute inset-0 bg-on-surface/35 backdrop-blur-sm"
       />
       <aside
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-label="Menú de navegación"
-        className="relative flex h-full w-72 max-w-[85vw] flex-col bg-surface-bright shadow-xl"
+        className="relative flex h-full w-72 max-w-[85vw] flex-col bg-white shadow-xl"
       >
         <div className="flex items-center gap-3 border-b border-outline-variant/60 px-5 py-4">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-on-primary shadow-sm">
@@ -82,8 +82,8 @@ export function DrawerLateral({ abierto, onCerrar, enlaces, usuario, onSalir }: 
         </div>
 
         {usuario && (
-          <div className="flex items-center gap-3 border-b border-outline-variant/60 px-5 py-4">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-container text-sm font-bold text-on-primary-container">
+        <div className="flex items-center gap-3 border-b border-outline-variant px-5 py-4">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-container text-sm font-bold text-primary">
               {iniciales(usuario.nombre)}
             </span>
             <div className="min-w-0">
@@ -101,17 +101,17 @@ export function DrawerLateral({ abierto, onCerrar, enlaces, usuario, onSalir }: 
                   to={destinoEnlace(enlace)}
                   onClick={onCerrar}
                   className={cn(
-                    'flex min-h-12 items-center gap-3 rounded-lg px-3 text-sm font-semibold transition-colors',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
+                    'flex min-h-12 items-center gap-3 rounded-md px-3 text-sm font-semibold transition-colors',
+                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                     enlaceActivo(enlace, ubicacion)
-                      ? 'bg-primary-container text-on-primary-container'
-                      : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface',
+                      ? 'bg-primary-container text-primary'
+                      : 'text-on-surface-variant hover:bg-primary-container hover:text-primary',
                   )}
                 >
                   {enlace.icono}
                   <span className="flex-1">{enlace.etiqueta}</span>
                   {enlace.contador !== undefined && enlace.contador > 0 && (
-                    <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-status-ready px-1.5 text-xs font-bold text-white">
+                    <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-primary-container px-1.5 text-xs font-bold text-primary tabular-nums">
                       {enlace.contador}
                     </span>
                   )}
@@ -121,11 +121,11 @@ export function DrawerLateral({ abierto, onCerrar, enlaces, usuario, onSalir }: 
           </ul>
         </nav>
 
-        <div className="border-t border-outline-variant/60 p-3">
+        <div className="border-t border-outline-variant p-3">
           <button
             type="button"
             onClick={onSalir}
-            className="flex min-h-12 w-full items-center gap-3 rounded-lg px-3 text-sm font-semibold text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            className="flex min-h-12 w-full items-center gap-3 rounded-md px-3 text-sm font-semibold text-on-surface-variant transition-colors hover:bg-primary-container hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <IconoSalir className="h-5 w-5" />
             Cerrar sesión

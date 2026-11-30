@@ -33,7 +33,7 @@ Para una base ya existente, crearla primero con `utf8mb4_unicode_ci` y cargar el
 CREATE DATABASE IF NOT EXISTS cafe_itsh_test
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-CREATE USER IF NOT EXISTS 'cafe_test'@'127.0.0.1' IDENTIFIED BY 'CafeTest2026';
+CREATE USER IF NOT EXISTS 'cafe_test'@'127.0.0.1' IDENTIFIED BY '<password-test-local>';
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER
   ON cafe_itsh_test.* TO 'cafe_test'@'127.0.0.1';
 FLUSH PRIVILEGES;
@@ -42,10 +42,11 @@ FLUSH PRIVILEGES;
 `backend/.env` debe definir:
 
 ```dotenv
-DATABASE_URL_TEST=mysql://cafe_test:CafeTest2026@127.0.0.1:3306/cafe_itsh_test
+DATABASE_URL_TEST=mysql://<usuario-test>:<password-test-local>@127.0.0.1:3306/cafe_itsh_test
 ```
 
 Las pruebas de integración usan `DATABASE_URL_TEST`, aplican migraciones y limpian sus propios datos. Nunca apuntan a `cafe_itsh`.
+El valor de `<password-test-local>` se inyecta por entorno y no se versiona; las pruebas crean sus propios usuarios con credenciales de fixture.
 
 ## Verificación final
 
@@ -54,3 +55,16 @@ Las pruebas de integración usan `DATABASE_URL_TEST`, aplican migraciones y limp
 ```
 
 El script revisa tablas, migraciones, huérfanos, duplicados, cobertura de consentimiento, datos demo residuales y fechas de menú.
+
+## Verificación Docker local (Sprint 12)
+
+El `Dockerfile` de la raíz copia solo `001`, `002`, `004` y `006` en `/app/database/migrations/`;
+no incluye `database/seeds/`. La prueba local de arranque usa un contenedor MySQL **nuevo** y
+descartable con una base aislada `cafe_itsh_test`. El usuario `cafe_test` documentado arriba solo
+tiene grant desde `127.0.0.1` y no es alcanzable desde otro contenedor, por lo que esa prueba
+crea su propio usuario temporal. No se modifica `cafeitsh-mysql` ni se ejecutan migraciones:
+`/api/health` solo hace `SELECT 1`.
+
+En producción (Railway) sigue siendo obligatorio activar PITR antes de la primera migración y
+mantener usuarios separados `cafe_app` (DML) y `cafe_migrate` (DDL/DML). La imagen no contiene
+secretos; las variables se inyectan en runtime.

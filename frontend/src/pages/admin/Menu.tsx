@@ -32,7 +32,7 @@ function FilaMenu({ item }: { item: MenuItem }) {
   const [precio, setPrecio] = useState(String(item.precio));
 
   return (
-    <tr className="border-b border-surface-container-high align-middle odd:bg-surface-container-low/40">
+    <tr className="border-b border-outline-variant/70 align-middle last:border-b-0 odd:bg-surface-container-low/30">
       <td className="px-4 py-3">
         <div className="flex items-center gap-2">
           <span className="font-medium text-on-surface">{item.nombre}</span>
@@ -42,7 +42,7 @@ function FilaMenu({ item }: { item: MenuItem }) {
       <td className="px-4 py-3">
         <div className="flex items-center gap-2">
           <Input
-            className="w-24"
+            className="w-28 tabular-nums"
             type="number"
             inputMode="decimal"
             min={0}
@@ -62,10 +62,10 @@ function FilaMenu({ item }: { item: MenuItem }) {
         </div>
       </td>
       <td className="px-4 py-3">
-        <label className="flex min-h-11 items-center gap-2 text-sm">
+        <label className="flex min-h-11 items-center gap-2 text-sm text-on-surface">
           <input
             type="checkbox"
-            className="accent-primary"
+            className="h-4 w-4 accent-primary"
             checked={item.disponible}
             onChange={(e) =>
               actualizar.mutate({ id: item.id, datos: { disponible: e.target.checked } })
@@ -75,10 +75,10 @@ function FilaMenu({ item }: { item: MenuItem }) {
         </label>
       </td>
       <td className="px-4 py-3">
-        <label className="flex min-h-11 items-center gap-2 text-sm">
+        <label className="flex min-h-11 items-center gap-2 text-sm text-on-surface">
           <input
             type="checkbox"
-            className="accent-primary"
+            className="h-4 w-4 accent-primary"
             checked={item.especial}
             onChange={(e) => actualizar.mutate({ id: item.id, datos: { especial: e.target.checked } })}
           />
@@ -157,7 +157,7 @@ export function Menu() {
           <CardTitle>Publicar platillos</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="space-y-1 sm:max-w-xs">
+          <div className="space-y-1.5 sm:max-w-xs">
             <Label htmlFor="menu-fecha">Fecha</Label>
             <Input
               id="menu-fecha"
@@ -167,9 +167,9 @@ export function Menu() {
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-primary/20 bg-primary-container/40 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-outline-variant bg-surface-container-low p-4 sm:p-6">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary shadow-sm">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-container text-primary">
                 <IconoRepetir className="h-5 w-5" />
               </span>
               <div>
@@ -207,8 +207,8 @@ export function Menu() {
             </p>
           )}
 
-          <form className="grid items-end gap-4 sm:grid-cols-4" onSubmit={enviar}>
-            <div className="space-y-1 sm:col-span-2">
+          <form className="grid items-end gap-4 sm:grid-cols-2 xl:grid-cols-4" onSubmit={enviar}>
+            <div className="space-y-1.5 sm:col-span-2 xl:col-span-2">
               <Label htmlFor="menu-platillo">Platillo</Label>
               <Select
                 id="menu-platillo"
@@ -224,7 +224,7 @@ export function Menu() {
                 ))}
               </Select>
             </div>
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <Label htmlFor="menu-precio">Precio</Label>
               <Input
                 id="menu-precio"
@@ -235,13 +235,14 @@ export function Menu() {
                 value={precio}
                 onChange={(e) => setPrecio(e.target.value)}
                 required
+                className="tabular-nums"
               />
             </div>
-            <div className="flex items-center gap-4">
-              <label className="flex min-h-11 items-center gap-2 text-sm">
+            <div className="flex flex-wrap items-center gap-4">
+              <label className="flex min-h-11 items-center gap-2 text-sm text-on-surface">
                 <input
                   type="checkbox"
-                  className="accent-primary"
+                  className="h-4 w-4 accent-primary"
                   checked={especial}
                   onChange={(e) => setEspecial(e.target.checked)}
                 />
@@ -271,12 +272,12 @@ export function Menu() {
               descripcion="Usa “Republicar” para copiar el menú más reciente o agrega platillos con el formulario de arriba."
             />
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+            <div className="overflow-x-auto rounded-xl border border-outline-variant">
+              <table className="w-full min-w-[860px] text-left text-sm">
                 <caption className="sr-only">Platillos publicados para la fecha seleccionada</caption>
                 <thead>
                   <tr className="text-xs uppercase tracking-wide text-on-surface-variant">
-                    <th scope="col" className="rounded-l-lg bg-surface-container px-4 py-3 font-semibold">
+                    <th scope="col" className="bg-surface-container px-4 py-3 font-semibold">
                       Nombre
                     </th>
                     <th scope="col" className="bg-surface-container px-4 py-3 font-semibold">
@@ -288,7 +289,7 @@ export function Menu() {
                     <th scope="col" className="bg-surface-container px-4 py-3 font-semibold">
                       Especial
                     </th>
-                    <th scope="col" className="rounded-r-lg bg-surface-container px-4 py-3">
+                    <th scope="col" className="bg-surface-container px-4 py-3 text-right font-semibold">
                       <span className="sr-only">Acciones</span>
                     </th>
                   </tr>

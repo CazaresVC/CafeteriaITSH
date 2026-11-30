@@ -15,7 +15,7 @@
 
 ## Validación manual (admin)
 
-1. Entrar como admin: `admin@cafeitsh.local` / `Admin1234`.
+1. Entrar con la cuenta Admin de `Docs/demo-sprint5.md` (SOLO DESARROLLO/DEMO).
 2. Abrir **Menú** (Admin → `/admin/menu`).
 3. Si la fecha de hoy no tiene platillos, verás el estado vacío que sugiere usar Republicar.
 4. Pulsar **Republicar** (con la fecha de hoy seleccionada).
@@ -25,17 +25,17 @@
 
 ## Validación manual (cliente)
 
-1. Entrar como cliente: `cliente@cafeitsh.local` / `Cliente1234`.
+1. Entrar con la cuenta Cliente de `Docs/demo-sprint5.md` (SOLO DESARROLLO/DEMO).
 2. Abrir `/menu`: esperado ver los platillos publicados para hoy.
 3. Abrir `/pedido`: esperado poder armar y confirmar el pedido.
 
 ## Validación por API
 
 ```powershell
-# Login (guarda cookie en la sesión)
+# Login (guarda cookie en la sesión); marcadores de la cuenta Admin en Docs/demo-sprint5.md
 $s = New-Object Microsoft.PowerShell.Commands.WebRequestSession
 Invoke-WebRequest "http://localhost:3000/api/auth/login" -Method Post `
-  -Body '{"correo":"admin@cafeitsh.local","password":"Admin1234"}' `
+  -Body '{"correo":"<correo-admin-demo>","password":"<password-admin-demo>"}' `
   -ContentType "application/json" -WebSession $s | Out-Null
 
 # Republicar para hoy (omite fecha)

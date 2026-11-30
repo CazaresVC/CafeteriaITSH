@@ -27,10 +27,10 @@ export function ChipsCategoria({ categorias, seleccionada, onSeleccionar }: Prop
             onClick={() => onSeleccionar(categoria)}
             className={cn(
               'min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold transition-colors',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background',
               activa
                 ? 'bg-primary text-on-primary shadow-sm'
-                : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary/50 hover:text-on-surface',
+                : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:bg-primary-container hover:text-primary',
             )}
           >
             {categoria ?? 'Todas'}

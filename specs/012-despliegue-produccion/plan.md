@@ -31,7 +31,7 @@ Cualquier gate fallido detiene el trabajo. No se ejecutan `migrate`, `seed:dev`,
 - Registrar las 6 correcciones solicitadas y las decisiones confirmadas.
 - Revisar que no haya contradicciones con specs 001–011.
 
-**Exit**: Gate A aprobado.
+**Exit**: revisión de Gate A completada; aprobación formal pendiente.
 
 ### Fase 2 — Adaptación del backend
 
@@ -55,19 +55,20 @@ Cualquier gate fallido detiene el trabajo. No se ejecutan `migrate`, `seed:dev`,
 
 **Exit**: frontend lint/typecheck/test/build en verde; smoke sin escrituras; datos legales intactos.
 
-### Fase 4 — Configuración de Railway por dashboard
+### Fase 4 — Imagen Docker y configuración de Railway
 
 - Crear proyecto `cafe-itsh`, servicio web desde GitHub y servicio MySQL.
 - Crear DB `cafe_itsh_prod` con `utf8mb4_unicode_ci`.
 - Crear usuarios:
   - `cafe_app`: `SELECT, INSERT, UPDATE, DELETE` sobre `cafe_itsh_prod.*`.
   - `cafe_migrate`: `SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES` sobre `cafe_itsh_prod.*`.
-- Configurar Build/Pre-deploy/Start/Healthcheck en dashboard:
-  - Build: `npm ci --include=dev --prefix backend && npm ci --include=dev --prefix frontend && npm run build --prefix backend && npm run build --prefix frontend`
+- Mantener el `Dockerfile` multi-stage de la raíz como fuente del build; no crear `railway.json` ni `.railway/`.
+- Configurar Pre-deploy/Start/Healthcheck en el dashboard:
   - Pre-deploy: `node backend/dist/db/migrate.js`
-  - Start: `node backend/dist/server.js`
+  - Start: `node backend/dist/server.js` (o el `CMD` de la imagen)
   - Healthcheck: `/api/health`
 - Configurar variables: `NODE_ENV=production`, `PORT`, `DATABASE_URL`, `DATABASE_URL_MIGRACION`, `JWT_SECRET`, `CORS_ORIGIN`, `PRIVACIDAD_AVISO_VERSION`, pool/timeouts; notificaciones opcionales.
+- Verificar localmente la imagen: build, inspección de artefactos/secretos y arranque con MySQL temporal aislado (`cafe_itsh_test`) sin tocar contenedores existentes.
 - Activar PITR en Backups antes de cualquier migración.
 
 **Exit**: Gates C y D aprobados. No ejecutar deploy aún si falta Gate B/E.
@@ -100,7 +101,7 @@ Cualquier gate fallido detiene el trabajo. No se ejecutan `migrate`, `seed:dev`,
 - Un solo servicio web: simplicidad y cookies same-site.
 - `node backend/dist/db/migrate.js` en Pre-deploy: evita depender de `tsx` en producción; `backend/tsconfig.build.json:8` incluye `src`, por lo que el migrador compila a `dist/db/migrate.js`.
 - Separación de usuarios por permisos y por variable de entorno. Ambos secrets están en el mismo servicio de Railway; aislamiento total exigiría un job/service separado y no está incluido.
-- Dashboard antes que Config as Code: preferencia confirmada; no se crean archivos de configuración de Railway.
+- `Dockerfile` multi-stage en la raíz antes que Build Command del dashboard: preferencia confirmada; no se crean `railway.json` ni `.railway/`, y solo se configuran Pre-deploy, Start, Healthcheck y variables.
 - Healthcheck consulta MySQL: detecta dependencia crítica sin revelar detalles.
 - Pago simulado: sin cambios de dominio.
 - Legal data: bloqueador externo; nunca se inventa.
@@ -114,6 +115,8 @@ specs/012-despliegue-produccion/research.md
 specs/012-despliegue-produccion/quickstart.md
 specs/012-despliegue-produccion/tasks.md
 specs/012-despliegue-produccion/checklists/requirements.md
+Dockerfile
+.dockerignore
 backend/src/config/env.ts
 backend/src/config/db.ts
 backend/src/db/migrate.ts
@@ -136,7 +139,7 @@ specs/010-quality-assurance/tasks.md
 
 ## Riesgos y mitigaciones
 
-- **Riesgo**: build monorepo no encuentra dependencias. **Mitigación**: `npm ci --include=dev --prefix ...` y comandos con `--prefix`.
+- **Riesgo**: build monorepo no encuentra dependencias. **Mitigación**: stages separados en el `Dockerfile` con `npm ci --prefix` y copia explícita de `dist`.
 - **Riesgo**: migrador ejecutado con usuario de runtime. **Mitigación**: `migrate.ts` exige `DATABASE_URL_MIGRACION` en producción.
 - **Riesgo**: PITR activado tarde. **Mitigación**: Gate D antes de migrar.
 - **Riesgo**: fallback SPA captura API. **Mitigación**: middleware exclusivo para no-`/api` y GET.

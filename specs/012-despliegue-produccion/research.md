@@ -60,10 +60,10 @@
 
 ## 5. Railway: build, Pre-deploy, backups y PITR
 
-- Según documentación oficial de Railway, Build Command, Pre-Deploy Command, Start Command y Healthcheck se configuran en Service > Settings > Build/Deploy.
-- Se elige dashboard por decisión del responsable; no se crean `railway.json` ni `.railway/`.
-- Build en monorepo usa `--prefix` para backend y frontend.
-- `npm ci --include=dev` evita que falten `typescript`, `vite`, `tsx` u otras herramientas de build.
+- Según documentación oficial de Railway, Pre-Deploy Command, Start Command y Healthcheck se configuran en Service > Settings > Build/Deploy; el build lo realiza el `Dockerfile` de la raíz.
+- Se elige `Dockerfile` en raíz por decisión del responsable; no se crean `railway.json` ni `.railway/`.
+- El build multi-stage instala dependencias con `npm ci --prefix` en stages separados y copia solo los compilados.
+- La imagen final instala solo dependencias de producción y no incluye `node_modules` de build ni archivos `.env`.
 - Pre-deploy usa el migrador compilado para no depender de `tsx` en runtime.
 - MySQL de Railway expone variables privadas como `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD`, `MYSQLDATABASE` y `MYSQL_URL`; no se publica acceso TCP público.
 - PITR: activar desde la pestaña Backups; Railway crea un bucket `MySQL-PITR` y variables `BINLOG_ARCHIVE_*`, luego redeploy. La documentación indica restauración reciente aproximada de 1 minuto y granularidad de 1 segundo; no es retroactivo.
@@ -81,7 +81,7 @@
 2. Cuatro migraciones, dos seeds de desarrollo excluidos.
 3. Pago simulado sin cambios.
 4. Mismo servicio para SPA y API.
-5. Configuración por dashboard de Railway.
+5. Imagen Docker en raíz; Pre-deploy, Start, Healthcheck y variables por dashboard de Railway.
 6. Smoke read-only separado de integración.
 7. Usuarios MySQL separados por DML/DDL.
 8. Opciones mysql2 ajustadas a la versión real instalada.

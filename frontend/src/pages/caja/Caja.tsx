@@ -151,7 +151,7 @@ export function Caja() {
     : {};
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {paso === 'inicio' && (
         <>
           <PageHeader
@@ -161,12 +161,12 @@ export function Caja() {
           />
 
           <section className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-primary/20 bg-primary-container/50 p-5 shadow-sm">
+            <div className="rounded-xl border border-outline-variant bg-white p-4 shadow-sm sm:p-6">
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-on-primary">
                 <IconoAgregar className="h-6 w-6" />
               </span>
               <h2 className="mt-4 font-heading text-xl font-bold text-on-surface">Capturar pedido</h2>
-              <p className="mt-1 text-sm text-on-surface-variant">
+              <p className="mt-1 text-sm leading-relaxed text-on-surface-variant">
                 Busca productos, ajusta cantidades y cobra en un solo paso.
               </p>
               <Button onClick={() => ir('captura')} className="mt-4 min-h-12 w-full text-base">
@@ -176,16 +176,16 @@ export function Caja() {
 
             <Link
               to="/caja/entregas"
-              className="rounded-2xl border border-outline-variant/70 bg-surface-container-lowest p-5 shadow-sm transition-colors hover:border-primary/50"
+              className="flex flex-col rounded-xl border border-outline-variant bg-white p-4 shadow-sm transition-colors hover:border-primary sm:p-6"
             >
               <div className="flex items-start justify-between gap-3">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-status-ready/12 text-status-ready">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-container text-primary">
                   <IconoEntregas className="h-6 w-6" />
                 </span>
                 {pendientes > 0 && <Badge tono="info">{pendientes} pendiente(s)</Badge>}
               </div>
               <h2 className="mt-4 font-heading text-xl font-bold text-on-surface">Entregas</h2>
-              <p className="mt-1 text-sm text-on-surface-variant">
+              <p className="mt-1 text-sm leading-relaxed text-on-surface-variant">
                 Revisa los pedidos que cocina ya marcó como listos.
               </p>
               <span className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary">
@@ -194,11 +194,11 @@ export function Caja() {
             </Link>
           </section>
 
-          <div className="rounded-2xl border border-outline-variant/60 bg-surface-container p-6">
+          <div className="rounded-xl border border-outline-variant bg-surface-container p-4 sm:p-6">
             <p className="font-heading text-lg font-bold text-on-surface">
               ¡Buen día! Tu café, en buenas manos.
             </p>
-            <p className="mt-1 text-sm text-on-surface-variant">
+            <p className="mt-1 text-sm leading-relaxed text-on-surface-variant">
               El pedido se registra y cobra en un solo paso para enviarlo a cocina.
             </p>
           </div>
@@ -225,8 +225,8 @@ export function Caja() {
           )}
 
           {isError && (
-            <div className="space-y-3 rounded-xl border border-error/30 bg-error-container/40 p-4">
-              <p className="text-sm text-error" role="alert">
+            <div className="space-y-3 rounded-xl border border-error/30 bg-error-container p-4">
+              <p className="text-sm text-on-error-container" role="alert">
                 No se pudo cargar el menú de hoy.
               </p>
               <Button variante="secondary" onClick={() => refetch()}>
@@ -270,26 +270,26 @@ export function Caja() {
             </EmptyState>
           ) : (
             <>
-              <div className="rounded-xl border border-outline-variant/70 bg-surface-container-lowest p-4 shadow-sm">
+              <div className="rounded-xl border border-outline-variant bg-white p-4 shadow-sm sm:p-6">
                 <ul className="divide-y divide-surface-container-high">
                   {seleccion.lineas.map((linea) => (
-                    <li key={linea.id} className="flex items-center gap-3 py-3">
+                    <li key={linea.id} className="flex min-h-14 items-center gap-3 py-3">
                       <div className="min-w-0 flex-1">
-                        <p className="font-semibold text-on-surface">
+                        <p className="font-heading text-base font-bold text-on-surface">
                           {linea.cantidad} × {linea.nombre}
                         </p>
-                        <p className="text-sm text-on-surface-variant">
+                        <p className="mt-0.5 text-sm tabular-nums text-on-surface-variant">
                           {formatearPrecio(linea.precio)} c/u
                         </p>
                       </div>
-                      <span className="font-heading text-lg font-bold text-on-surface">
+                      <span className="font-heading text-lg font-bold tabular-nums text-on-surface">
                         {formatearPrecio(linea.subtotal)}
                       </span>
                       <button
                         type="button"
                         onClick={() => quitarLinea(linea.id)}
                         aria-label={`Quitar ${linea.nombre}`}
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-error-container hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-on-surface-variant transition-colors hover:bg-error-container hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         <IconoQuitar className="h-5 w-5" />
                       </button>
@@ -297,15 +297,15 @@ export function Caja() {
                   ))}
                 </ul>
 
-                <div className="mt-2 flex items-center justify-between border-t border-surface-container-high pt-4">
+                <div className="mt-2 flex items-center justify-between gap-3 border-t border-surface-container-high pt-4">
                   <span className="text-sm font-medium text-on-surface-variant">Total</span>
-                  <span className="font-heading text-4xl font-extrabold tracking-tight text-primary">
+                  <span className="font-heading text-3xl font-extrabold tracking-tight tabular-nums text-primary sm:text-4xl">
                     {formatearPrecio(seleccion.total)}
                   </span>
                 </div>
               </div>
 
-              <p className="flex items-start gap-2 rounded-xl bg-surface-container p-4 text-sm text-on-surface-variant">
+              <p className="flex items-start gap-2 rounded-xl border border-outline-variant bg-surface-container p-4 text-sm leading-relaxed text-on-surface-variant">
                 <IconoReloj className="mt-0.5 h-4 w-4 shrink-0" />
                 El pedido se registra y cobra en un solo paso.
               </p>
@@ -347,23 +347,23 @@ export function Caja() {
               </Button>
             </EmptyState>
           ) : pedidoActual.estado === 'Pagado' ? (
-            <div className="rounded-2xl border border-status-delivered/30 bg-status-delivered/8 p-6 text-center">
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-status-delivered text-white">
+            <div className="rounded-xl border border-outline-variant bg-white p-4 text-center shadow-sm sm:p-6">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-status-paid text-status-paid-text">
                 <IconoPago className="h-7 w-7" />
               </span>
               <h2 className="mt-4 font-heading text-2xl font-extrabold text-on-surface">
                 Cobro confirmado
               </h2>
-              <p className="mt-1 text-sm text-on-surface-variant">
+              <p className="mt-1 text-sm leading-relaxed text-on-surface-variant">
                 Pedido {pedidoActual.numero} enviado a cocina.
               </p>
-              <p className="mt-4 font-mono text-2xl font-bold tracking-tight text-on-surface">
+              <p className="mt-4 font-heading text-3xl font-extrabold tracking-tight tabular-nums text-on-surface">
                 {pedidoActual.numero}
               </p>
               <div className="mt-4 flex justify-center">
                 <EstadoBadge estado={pedidoActual.estado} />
               </div>
-              <p className="mt-4 font-heading text-3xl font-extrabold text-primary">
+              <p className="mt-4 font-heading text-3xl font-extrabold tabular-nums text-primary sm:text-4xl">
                 {formatearPrecio(pedidoActual.total)}
               </p>
               <Button onClick={reiniciar} className="mt-6 min-h-12 w-full text-base sm:max-w-xs">
@@ -372,19 +372,19 @@ export function Caja() {
               </Button>
             </div>
           ) : cobrar.isError ? (
-            <div className="rounded-2xl border border-error/30 bg-error-container/40 p-6">
+            <div className="rounded-xl border border-error/30 bg-error-container p-4 sm:p-6">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-error text-on-error">
                 <IconoCerrar className="h-6 w-6" />
               </span>
               <h2 className="mt-4 font-heading text-xl font-bold text-on-surface">
                 No se pudo completar el cobro
               </h2>
-              <p className="mt-1 text-sm text-on-surface-variant">
+              <p className="mt-1 text-sm leading-relaxed text-on-surface-variant">
                 El pedido quedó <strong>Pendiente</strong> con folio{' '}
-                <span className="font-mono font-semibold">{pedidoActual.numero}</span>. Puedes
+                <span className="font-heading font-bold tabular-nums">{pedidoActual.numero}</span>. Puedes
                 reintentar sin capturarlo de nuevo.
               </p>
-              <p className="mt-3 text-sm text-error" role="alert">
+              <p className="mt-3 text-sm text-on-error-container" role="alert">
                 {error ?? mensajeDeError(cobrar.error)}
               </p>
               <div className="mt-5 grid gap-2 sm:grid-cols-2">
@@ -408,10 +408,10 @@ export function Caja() {
               </div>
             </div>
           ) : (
-            <div className="rounded-2xl border border-outline-variant/70 bg-surface-container-lowest p-6 text-center">
+            <div className="rounded-xl border border-outline-variant bg-white p-4 text-center shadow-sm sm:p-6">
               <p className="font-heading text-xl font-bold text-on-surface">Procesando cobro…</p>
               <p className="mt-1 text-sm text-on-surface-variant">
-                Folio <span className="font-mono">{pedidoActual.numero}</span>
+                Folio <span className="font-heading font-bold tabular-nums">{pedidoActual.numero}</span>
               </p>
             </div>
           )}

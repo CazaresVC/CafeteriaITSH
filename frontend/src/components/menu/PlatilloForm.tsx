@@ -52,7 +52,7 @@ export function PlatilloForm({ inicial = null, enviando = false, onSubmit, onCan
 
   return (
     <form className="grid gap-4 sm:grid-cols-2" onSubmit={enviar} noValidate>
-      <div className="space-y-1">
+      <div className="space-y-1.5">
         <Label htmlFor="platillo-nombre">Nombre</Label>
         <Input
           id="platillo-nombre"
@@ -66,7 +66,7 @@ export function PlatilloForm({ inicial = null, enviando = false, onSubmit, onCan
           </p>
         )}
       </div>
-      <div className="space-y-1">
+      <div className="space-y-1.5">
         <Label htmlFor="platillo-categoria">Categoría</Label>
         <Input
           id="platillo-categoria"
@@ -80,7 +80,7 @@ export function PlatilloForm({ inicial = null, enviando = false, onSubmit, onCan
           </p>
         )}
       </div>
-      <div className="space-y-1 sm:col-span-2">
+      <div className="space-y-1.5 sm:col-span-2">
         <Label htmlFor="platillo-descripcion">Descripción</Label>
         <Input
           id="platillo-descripcion"
@@ -94,7 +94,7 @@ export function PlatilloForm({ inicial = null, enviando = false, onSubmit, onCan
           </p>
         )}
       </div>
-      <div className="flex gap-2 sm:col-span-2">
+      <div className="flex flex-col gap-2 sm:col-span-2 sm:flex-row">
         <Button type="submit" disabled={enviando}>
           {inicial ? <IconoCheck className="h-4 w-4" /> : <IconoAgregar className="h-4 w-4" />}
           {inicial ? 'Guardar cambios' : 'Crear platillo'}

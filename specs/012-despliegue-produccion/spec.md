@@ -165,5 +165,5 @@ La spec 012 deja evidencia de build, credenciales verificadas sin secretos, resp
 - **SC-006**: PITR/backup verificado antes de la primera migración, con evidencia fechada.
 - **SC-007**: 0 escrituras de smoke en producción y 0 ejecuciones de integración contra producción.
 - **SC-008**: 0 secretos reales en repo, docs o logs.
-- **SC-009**: Todas las verificaciones locales en verde: 124 unitarias backend, 5 integración, 35 frontend, typecheck/lint/build.
+- **SC-009**: Todas las verificaciones locales en verde: 141 unitarias backend, 5 integración, 38 frontend, typecheck/lint/build.
 - **SC-010**: Los datos legales siguen marcados como pendientes hasta confirmación real.
